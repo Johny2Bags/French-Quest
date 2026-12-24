@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="description" content="French Quest v2 — A free, ad-free, playful French learning PWA for kids." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>French Quest v2 — Ad-Free French Learning</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #F0F6FF;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#D8E6FF 1.6px, transparent 1.6px),
+        radial-gradient(#FEF3C7 1.6px, transparent 1.6px);
+      background-size: 38px 38px;
+      background-position: 0 0, 19px 19px;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Tactile 3D Bubbly Buttons */
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+    }
+    .btn-3d-green {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 5px 0 #047857;
+      color: #FFFFFF;
+    }
+    .btn-3d-green:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #047857;
+    }
+    .btn-3d-blue {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      box-shadow: 0 5px 0 #0369A1;
+      color: #FFFFFF;
+    }
+    .btn-3d-blue:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #0369A1;
+    }
+    .btn-3d-amber {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      box-shadow: 0 5px 0 #B45309;
+      color: #FFFFFF;
+    }
+    .btn-3d-amber:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #B45309;
+    }
+    .btn-3d-purple {
+      background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+      box-shadow: 0 5px 0 #5B21B6;
+      color: #FFFFFF;
+    }
+    .btn-3d-purple:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #5B21B6;
+    }
+    .btn-3d-white {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 4px 0 #CBD5E1;
+      color: #1E293B;
+    }
+    .btn-3d-white:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+    .btn-3d-white.selected {
+      background: #E0F2FE;
+      border-color: #0284C7;
+      box-shadow: 0 4px 0 #0284C7;
+      color: #0369A1;
+    }
+    .btn-3d-white.correct {
+      background: #D1FAE5;
+      border-color: #10B981;
+      box-shadow: 0 4px 0 #059669;
+      color: #065F46;
+    }
+    .btn-3d-white.wrong {
+      background: #FFE4E6;
+      border-color: #F43F5E;
+      box-shadow: 0 4px 0 #E11D48;
+      color: #9F1239;
+    }
+
+    /* Winding Quest Path Nodes */
+    .quest-node {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.22);
+    }
+    .quest-node:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.22);
+    }
+    .quest-node-locked {
+      background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%);
+      box-shadow: 0 6px 0 #94A3B8;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.3s ease;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6), 0 7px 0 rgba(15, 23, 42, 0.22); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0), 0 7px 0 rgba(15, 23, 42, 0.22); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 7px 0 rgba(15, 23, 42, 0.22); }
+    }
+    .node-current-pulse {
+      animation: pulseRing 2s infinite;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+  <!-- Fullscreen Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Shell -->
+  <div id="app" class="w-full max-w-2xl mx-auto px-4 pt-3 pb-10 flex-1 flex flex-col">
+    <!-- Top Header Bar -->
+    <header class="sticky top-2 z-30 flex items-center justify-between gap-2 mb-5 bg-white/95 backdrop-blur rounded-2xl p-3 shadow-md border border-slate-200/80">
+      <button id="brand-home-btn" class="flex items-center gap-2 text-left focus:outline-none">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-xl shadow-sm animate-float">
+          🦉
+        </span>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-lg text-slate-800 tracking-tight">French Quest</div>
+          <div class="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider">v2 • 100% Ad-Free</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-600 rounded-xl px-2.5 py-1.5 text-sm font-extrabold" title="Daily Streak">
+          <span>🔥</span><span id="stat-streak">0</span>
+        </div>
+        <div class="flex items-center gap-1 bg-sky-50 border border-sky-200 text-sky-600 rounded-xl px-2.5 py-1.5 text-sm font-extrabold" title="Total XP">
+          <span>⚡</span><span id="stat-xp">0</span>
+        </div>
+        <button id="open-parent-btn" class="ml-0.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 px-2.5 py-1.5 text-xs font-extrabold text-slate-700 flex items-center gap-1 transition" title="Parent Corner">
+          <span>👨‍👩‍👧</span>
+          <span class="hidden sm:inline">Parent</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic View Container -->
+    <main id="view-container" class="flex-1 flex flex-col"></main>
+  </div>
+
+  <!-- Parent Corner Modal (Math-gated) -->
+  <div id="parent-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-pop border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">👨‍👩‍👧</span>
+          <div>
+            <h2 class="font-display font-bold text-lg text-slate-800 leading-tight">Parent Corner</h2>
+            <p class="text-xs font-semibold text-slate-500">Local progress, custom words & backups</p>
+          </div>
+        </div>
+        <button id="close-parent-btn" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-lg flex items-center justify-center transition" aria-label="Close">
+          ✕
+        </button>
+      </div>
+      <div id="parent-modal-body" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Feedback Bottom Sheet -->
+  <div id="feedback-bar" class="fixed bottom-0 left-0 right-0 z-40 hidden">
+    <div id="feedback-inner" class="max-w-2xl mx-auto p-4 sm:p-5 rounded-t-3xl shadow-2xl border-t-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span id="feedback-icon" class="text-3xl shrink-0">🎉</span>
+        <div>
+          <div id="feedback-title" class="font-display font-bold text-lg leading-tight"></div>
+          <div id="feedback-detail" class="text-sm font-semibold mt-0.5"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-center w-full sm:w-auto">
+        <button id="feedback-listen-btn" class="btn-3d btn-3d-white rounded-2xl px-3.5 py-2.5 text-sm font-bold" title="Hear French">🔊</button>
+        <button id="feedback-next-btn" class="btn-3d btn-3d-green rounded-2xl px-6 py-2.5 text-base font-display font-bold flex-1 sm:flex-none">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. SERVICE WORKER REGISTRATION (Gracefully guarded for local/preview)
+     *************************************************************************/
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+          // Preview or local file environments may block SW; ignore gracefully
+        });
+      });
+    }
+
+    /*************************************************************************
+     * 2. CURRICULUM — 10 Beginner Topics (8+ words each + syllable chunks)
+     *************************************************************************/
+    const TOPICS = [
+      {
+        id: 'greetings',
+        title: 'Greetings',
+        emoji: '👋',
+        color: 'from-sky-400 to-blue-500',
+        words: [
+          { id: 'gr1', fr: 'bonjour', en: 'hello / good morning', ph: 'bon-ZHOOR', emoji: '👋', tiles: ['bon', 'jour'] },
+          { id: 'gr2', fr: 'salut', en: 'hi / bye', ph: 'sah-LOO', emoji: '😄', tiles: ['sa', 'lut'] },
+          { id: 'gr3', fr: 'merci', en: 'thank you', ph: 'mehr-SEE', emoji: '🙏', tiles: ['mer', 'ci'] },
+          { id: 'gr4', fr: 's’il vous plaît', en: 'please', ph: 'seel voo PLEH', emoji: '✨', tiles: ['s’il', 'vous', 'plaît'] },
+          { id: 'gr5', fr: 'au revoir', en: 'goodbye', ph: 'oh ruh-VWAHR', emoji: '🫡', tiles: ['au', 'revoir'] },
+          { id: 'gr6', fr: 'pardon', en: 'sorry / excuse me', ph: 'par-DOHN', emoji: '😅', tiles: ['par', 'don'] },
+          { id: 'gr7', fr: 'oui', en: 'yes', ph: 'WEE', emoji: '✅', tiles: ['oui', 'merci'] },
+          { id: 'gr8', fr: 'non', en: 'no', ph: 'NOHN', emoji: '❌', tiles: ['non', 'merci'] }
+        ]
+      },
+      {
+        id: 'numbers',
+        title: 'Numbers 1–10',
+        emoji: '🔢',
+        color: 'from-amber-400 to-orange-500',
+        words: [
+          { id: 'nu1', fr: 'un', en: 'one (1)', ph: 'uhn', emoji: '1️⃣', tiles: ['nu', 'méro', 'un'] },
+          { id: 'nu2', fr: 'deux', en: 'two (2)', ph: 'duh', emoji: '2️⃣', tiles: ['un', 'deux'] },
+          { id: 'nu3', fr: 'trois', en: 'three (3)', ph: 'twah', emoji: '3️⃣', tiles: ['deux', 'trois'] },
+          { id: 'nu4', fr: 'quatre', en: 'four (4)', ph: 'KAH-truh', emoji: '4️⃣', tiles: ['qua', 'tre'] },
+          { id: 'nu5', fr: 'cinq', en: 'five (5)', ph: 'sank', emoji: '5️⃣', tiles: ['quatre', 'cinq'] },
+          { id: 'nu6', fr: 'six', en: 'six (6)', ph: 'sees', emoji: '6️⃣', tiles: ['cinq', 'six'] },
+          { id: 'nu7', fr: 'sept', en: 'seven (7)', ph: 'set', emoji: '7️⃣', tiles: ['six', 'sept'] },
+          { id: 'nu8', fr: 'huit', en: 'eight (8)', ph: 'weet', emoji: '8️⃣', tiles: ['sept', 'huit'] },
+          { id: 'nu9', fr: 'neuf', en: 'nine (9)', ph: 'nuhf', emoji: '9️⃣', tiles: ['huit', 'neuf'] },
+          { id: 'nu10', fr: 'dix', en: 'ten (10)', ph: 'dees', emoji: '🔟', tiles: ['neuf', 'dix'] }
+        ]
+      },
+      {
+        id: 'colours',
+        title: 'Colours',
+        emoji: '🎨',
+        color: 'from-violet-400 to-purple-500',
+        words: [
+          { id: 'co1', fr: 'rouge', en: 'red', ph: 'ROOZH', emoji: '🔴', tiles: ['rou', 'ge'] },
+          { id: 'co2', fr: 'bleu', en: 'blue', ph: 'bluh', emoji: '🔵', tiles: ['c’est', 'bleu'] },
+          { id: 'co3', fr: 'vert', en: 'green', ph: 'vehr', emoji: '🟢', tiles: ['c’est', 'vert'] },
+          { id: 'co4', fr: 'jaune', en: 'yellow', ph: 'zhohn', emoji: '🟡', tiles: ['jau', 'ne'] },
+          { id: 'co5', fr: 'orange', en: 'orange', ph: 'oh-RAHNZH', emoji: '🟠', tiles: ['o', 'ran', 'ge'] },
+          { id: 'co6', fr: 'rose', en: 'pink', ph: 'rohz', emoji: '🩷', tiles: ['ro', 'se'] },
+          { id: 'co7', fr: 'noir', en: 'black', ph: 'nwahr', emoji: '⚫', tiles: ['chat', 'noir'] },
+          { id: 'co8', fr: 'blanc', en: 'white', ph: 'blahn', emoji: '⚪', tiles: ['la', 'pin', 'blanc'] }
+        ]
+      },
+      {
+        id: 'animals',
+        title: 'Animals',
+        emoji: '🐶',
+        color: 'from-emerald-400 to-green-500',
+        words: [
+          { id: 'an1', fr: 'le chat', en: 'the cat', ph: 'luh SHAH', emoji: '🐱', tiles: ['le', 'chat'] },
+          { id: 'an2', fr: 'le chien', en: 'the dog', ph: 'luh shee-AHN', emoji: '🐶', tiles: ['le', 'chien'] },
+          { id: 'an3', fr: 'le lion', en: 'the lion', ph: 'luh lee-OHN', emoji: '🦁', tiles: ['le', 'lion'] },
+          { id: 'an4', fr: 'le lapin', en: 'the rabbit', ph: 'luh lah-PAN', emoji: '🐰', tiles: ['le', 'la', 'pin'] },
+          { id: 'an5', fr: 'l’oiseau', en: 'the bird', ph: 'lwah-ZOH', emoji: '🐦', tiles: ['l’oi', 'seau'] },
+          { id: 'an6', fr: 'le poisson', en: 'the fish', ph: 'luh pwah-SOHN', emoji: '🐟', tiles: ['le', 'pois', 'son'] },
+          { id: 'an7', fr: 'la vache', en: 'the cow', ph: 'lah VAHSH', emoji: '🐮', tiles: ['la', 'va', 'che'] },
+          { id: 'an8', fr: 'le cheval', en: 'the horse', ph: 'luh shuh-VAHL', emoji: '🐴', tiles: ['le', 'che', 'val'] }
+        ]
+      },
+      {
+        id: 'food',
+        title: 'Food & Drink',
+        emoji: '🍎',
+        color: 'from-rose-400 to-red-500',
+        words: [
+          { id: 'fd1', fr: 'la pomme', en: 'the apple', ph: 'lah POM', emoji: '🍎', tiles: ['la', 'pom', 'me'] },
+          { id: 'fd2', fr: 'le pain', en: 'the bread', ph: 'luh PAN', emoji: '🥖', tiles: ['le', 'pain'] },
+          { id: 'fd3', fr: 'le fromage', en: 'the cheese', ph: 'luh froh-MAHZH', emoji: '🧀', tiles: ['le', 'fro', 'mage'] },
+          { id: 'fd4', fr: 'le lait', en: 'the milk', ph: 'luh LEH', emoji: '🥛', tiles: ['le', 'lait'] },
+          { id: 'fd5', fr: 'l’eau', en: 'the water', ph: 'LOH', emoji: '💧', tiles: ['de', 'l’eau'] },
+          { id: 'fd6', fr: 'la banane', en: 'the banana', ph: 'lah bah-NAHN', emoji: '🍌', tiles: ['la', 'ba', 'nane'] },
+          { id: 'fd7', fr: 'le gâteau', en: 'the cake', ph: 'luh gah-TOH', emoji: '🍰', tiles: ['le', 'gâ', 'teau'] },
+          { id: 'fd8', fr: 'le chocolat', en: 'the chocolate', ph: 'luh shoh-koh-LAH', emoji: '🍫', tiles: ['le', 'cho', 'co', 'lat'] }
+        ]
+      },
+      {
+        id: 'family',
+        title: 'Family & Rooms',
+        emoji: '🏠',
+        color: 'from-pink-400 to-rose-500',
+        words: [
+          { id: 'fa1', fr: 'maman', en: 'mum', ph: 'mah-MAHN', emoji: '👩', tiles: ['ma', 'man'] },
+          { id: 'fa2', fr: 'papa', en: 'dad', ph: 'pah-PAH', emoji: '👨', tiles: ['pa', 'pa'] },
+          { id: 'fa3', fr: 'le frère', en: 'the brother', ph: 'luh FREHR', emoji: '👦', tiles: ['le', 'frè', 're'] },
+          { id: 'fa4', fr: 'la sœur', en: 'the sister', ph: 'lah SUHR', emoji: '👧', tiles: ['la', 'sœur'] },
+          { id: 'fa5', fr: 'la maison', en: 'the house', ph: 'lah meh-ZOHN', emoji: '🏠', tiles: ['la', 'mai', 'son'] },
+          { id: 'fa6', fr: 'la cuisine', en: 'the kitchen', ph: 'lah kwee-ZEEN', emoji: '🍳', tiles: ['la', 'cui', 'sine'] },
+          { id: 'fa7', fr: 'la chambre', en: 'the bedroom', ph: 'lah SHAHM-bruh', emoji: '🛏️', tiles: ['la', 'cham', 'bre'] },
+          { id: 'fa8', fr: 'le jardin', en: 'the garden', ph: 'luh zhar-DAN', emoji: '🌳', tiles: ['le', 'jar', 'din'] }
+        ]
+      },
+      {
+        id: 'weather',
+        title: 'Weather',
+        emoji: '⛅',
+        color: 'from-cyan-400 to-sky-500',
+        words: [
+          { id: 'we1', fr: 'le soleil', en: 'the sun', ph: 'luh soh-LAY', emoji: '☀️', tiles: ['le', 'so', 'leil'] },
+          { id: 'we2', fr: 'la pluie', en: 'the rain', ph: 'lah PLWEE', emoji: '🌧️', tiles: ['la', 'pluie'] },
+          { id: 'we3', fr: 'la neige', en: 'the snow', ph: 'lah NEHZH', emoji: '❄️', tiles: ['la', 'nei', 'ge'] },
+          { id: 'we4', fr: 'le vent', en: 'the wind', ph: 'luh VAHN', emoji: '💨', tiles: ['le', 'vent'] },
+          { id: 'we5', fr: 'les nuages', en: 'the clouds', ph: 'lay noo-AHZH', emoji: '☁️', tiles: ['les', 'nu', 'ages'] },
+          { id: 'we6', fr: 'il fait chaud', en: 'it is hot', ph: 'eel fay SHOH', emoji: '🥵', tiles: ['il', 'fait', 'chaud'] },
+          { id: 'we7', fr: 'il fait froid', en: 'it is cold', ph: 'eel fay FRWAH', emoji: '🥶', tiles: ['il', 'fait', 'froid'] },
+          { id: 'we8', fr: 'l’orage', en: 'the storm', ph: 'loh-RAHZH', emoji: '⛈️', tiles: ['l’o', 'ra', 'ge'] }
+        ]
+      },
+      {
+        id: 'body',
+        title: 'Body Parts',
+        emoji: '🦶',
+        color: 'from-orange-400 to-amber-500',
+        words: [
+          { id: 'bo1', fr: 'la tête', en: 'the head', ph: 'lah TET', emoji: '🙂', tiles: ['la', 'tê', 'te'] },
+          { id: 'bo2', fr: 'les yeux', en: 'the eyes', ph: 'layz YUH', emoji: '👀', tiles: ['les', 'yeux'] },
+          { id: 'bo3', fr: 'le nez', en: 'the nose', ph: 'luh NAY', emoji: '👃', tiles: ['le', 'nez'] },
+          { id: 'bo4', fr: 'la bouche', en: 'the mouth', ph: 'lah BOOSH', emoji: '👄', tiles: ['la', 'bou', 'che'] },
+          { id: 'bo5', fr: 'les oreilles', en: 'the ears', ph: 'layz oh-RAY', emoji: '👂', tiles: ['les', 'o', 'reilles'] },
+          { id: 'bo6', fr: 'la main', en: 'the hand', ph: 'lah MAN', emoji: '✋', tiles: ['la', 'main'] },
+          { id: 'bo7', fr: 'le pied', en: 'the foot', ph: 'luh PYAY', emoji: '🦶', tiles: ['le', 'pied'] },
+          { id: 'bo8', fr: 'le ventre', en: 'the tummy', ph: 'luh VAHN-truh', emoji: '🤸', tiles: ['le', 'ven', 'tre'] }
+        ]
+      },
+      {
+        id: 'clothes',
+        title: 'Clothes',
+        emoji: '👕',
+        color: 'from-indigo-400 to-blue-600',
+        words: [
+          { id: 'cl1', fr: 'le t-shirt', en: 'the t-shirt', ph: 'luh TEE-shurt', emoji: '👕', tiles: ['le', 't-shirt'] },
+          { id: 'cl2', fr: 'le pantalon', en: 'the trousers', ph: 'luh pahn-tah-LOHN', emoji: '👖', tiles: ['le', 'pan', 'talon'] },
+          { id: 'cl3', fr: 'les chaussures', en: 'the shoes', ph: 'lay shoh-SOOR', emoji: '👟', tiles: ['les', 'chaus', 'sures'] },
+          { id: 'cl4', fr: 'le chapeau', en: 'the hat', ph: 'luh shah-POH', emoji: '🎩', tiles: ['le', 'cha', 'peau'] },
+          { id: 'cl5', fr: 'la veste', en: 'the jacket', ph: 'lah VEST', emoji: '🧥', tiles: ['la', 'ves', 'te'] },
+          { id: 'cl6', fr: 'les chaussettes', en: 'the socks', ph: 'lay shoh-SET', emoji: '🧦', tiles: ['les', 'chaus', 'settes'] },
+          { id: 'cl7', fr: 'la robe', en: 'the dress', ph: 'lah ROB', emoji: '👗', tiles: ['la', 'ro', 'be'] },
+          { id: 'cl8', fr: 'le pull', en: 'the jumper', ph: 'luh POOL', emoji: '🧶', tiles: ['le', 'pull'] }
+        ]
+      },
+      {
+        id: 'phrases',
+        title: 'Short Phrases',
+        emoji: '💬',
+        color: 'from-teal-400 to-emerald-500',
+        words: [
+          { id: 'ph1', fr: 'comment ça va', en: 'how are you', ph: 'koh-MAHN sah VAH', emoji: '😊', tiles: ['comment', 'ça', 'va'] },
+          { id: 'ph2', fr: 'j’ai faim', en: 'I am hungry', ph: 'zhay FAHN', emoji: '🍽️', tiles: ['j’ai', 'faim'] },
+          { id: 'ph3', fr: 'j’ai soif', en: 'I am thirsty', ph: 'zhay SWAHF', emoji: '🥤', tiles: ['j’ai', 'soif'] },
+          { id: 'ph4', fr: 'je m’appelle', en: 'my name is', ph: 'zhuh mah-PEL', emoji: '🪪', tiles: ['je', 'm’appelle'] },
+          { id: 'ph5', fr: 'quel âge as-tu', en: 'how old are you', ph: 'kel AHZH ah-TOO', emoji: '🎂', tiles: ['quel', 'âge', 'as-tu'] },
+          { id: 'ph6', fr: 'c’est super', en: 'it is awesome', ph: 'say soo-PEHR', emoji: '🌟', tiles: ['c’est', 'super'] },
+          { id: 'ph7', fr: 'à bientôt', en: 'see you soon', ph: 'ah bee-ahn-TOH', emoji: '🚀', tiles: ['à', 'bientôt'] },
+          { id: 'ph8', fr: 'bonne nuit', en: 'good night', ph: 'bun NWEE', emoji: '🌙', tiles: ['bonne', 'nuit'] }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 3. STATE & LOCALSTORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'french_quest_v2_state';
+
+    function defaultState() {
+      return {
+        xp: 0,
+        streak: 0,
+        lastActiveDate: null,
+        showPhonetics: true,
+        unlockAll: false,
+        topicStars: {},   // topicId -> 1..3 stars
+        wordStats: {},    // wordId -> { correct: 0, wrong: 0 }
+        customWords: []   // [{ id, fr, en, emoji, ph }]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+
+    function getAllWords() {
+      const builtIn = TOPICS.flatMap(t => t.words.map(w => ({ ...w, topicId: t.id, topicTitle: t.title })));
+      const custom = state.customWords.map(w => ({
+        ...w,
+        ph: w.ph || '',
+        tiles: w.fr.split(/\s+/),
+        topicId: 'custom',
+        topicTitle: 'Custom Words'
+      }));
+      return [...builtIn, ...custom];
+    }
+
+    function todayString() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function updateStreak() {
+      const today = todayString();
+      if (state.lastActiveDate === today) return;
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+      state.streak = state.lastActiveDate === yStr ? state.streak + 1 : 1;
+      state.lastActiveDate = today;
+      saveState();
+    }
+
+    function recordWordResult(wordId, isCorrect) {
+      if (!state.wordStats[wordId]) state.wordStats[wordId] = { correct: 0, wrong: 0 };
+      if (isCorrect) state.wordStats[wordId].correct += 1;
+      else state.wordStats[wordId].wrong += 1;
+      saveState();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-xp').textContent = state.xp;
+    }
+
+    function isTopicUnlocked(index) {
+      if (state.unlockAll || index === 0) return true;
+      const prevTopic = TOPICS[index - 1];
+      return (state.topicStars[prevTopic.id] || 0) >= 1;
+    }
+
+    /*************************************************************************
+     * 4. HYBRID AUDIO ENGINE (MP3 first -> graceful Web Speech API fallback)
+     *************************************************************************/
+    let frenchVoice = null;
+    function pickFrenchVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      frenchVoice =
+        voices.find(v => v.lang === 'fr-FR' && /google|thomas|amelie|audrey|marie|hortense/i.test(v.name)) ||
+        voices.find(v => v.lang === 'fr-FR') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('fr')) ||
+        null;
+    }
+    if ('speechSynthesis' in window) {
+      pickFrenchVoice();
+      window.speechSynthesis.onvoiceschanged = pickFrenchVoice;
+    }
+
+    function slugify(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’']/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function speakTTS(text, slow = false) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'fr-FR';
+        utter.rate = slow ? 0.65 : 0.94;
+        utter.pitch = 1.04;
+        if (frenchVoice) utter.voice = frenchVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    let currentAudio = null;
+    function playFrenchAudio(text, topicId = 'custom', slow = false) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if (!topicId || topicId === 'custom' || topicId === 'review') {
+        speakTTS(text, slow);
+        return;
+      }
+      const slug = slugify(text);
+      const url = `./audio/${topicId}/${slug}.mp3`;
+      try {
+        const audio = new Audio(url);
+        audio.playbackRate = slow ? 0.65 : 1.0;
+        currentAudio = audio;
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => speakTTS(text, slow));
+        }
+        audio.onerror = () => speakTTS(text, slow);
+      } catch (e) {
+        speakTTS(text, slow);
+      }
+    }
+
+    /*************************************************************************
+     * 5. CONFETTI CELEBRATION
+     *************************************************************************/
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#38BDF8', '#34D399', '#FBBF24', '#F472B6', '#A78BFA', '#FB923C'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * 180,
+        size: 7 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 3 + Math.random() * 4.5,
+        speedX: (Math.random() - 0.5) * 3.5,
+        rot: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.2
+      }));
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      function step() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let active = false;
+        for (const p of pieces) {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+          if (p.y < confettiCanvas.height + 30) active = true;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          cCtx.restore();
+        }
+        if (active) confettiAnimId = requestAnimationFrame(step);
+        else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      step();
+    }
+
+    /*************************************************************************
+     * 6. UTILITIES & LESSON ENGINE
+     *************************************************************************/
+    function shuffle(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function pickDistractors(target, pool, count = 3) {
+      const others = pool.filter(w => w.id !== target.id);
+      const picked = shuffle(others).slice(0, count);
+      if (picked.length < count) {
+        const fallback = shuffle(getAllWords().filter(w => w.id !== target.id && !picked.some(p => p.id === w.id)));
+        return [...picked, ...fallback.slice(0, count - picked.length)];
+      }
+      return picked;
+    }
+
+    const viewContainer = document.getElementById('view-container');
+    const feedbackBar = document.getElementById('feedback-bar');
+    const feedbackInner = document.getElementById('feedback-inner');
+    const feedbackIcon = document.getElementById('feedback-icon');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackDetail = document.getElementById('feedback-detail');
+    const feedbackListenBtn = document.getElementById('feedback-listen-btn');
+    const feedbackNextBtn = document.getElementById('feedback-next-btn');
+
+    let activeLesson = null;
+
+    function hideFeedback() {
+      feedbackBar.classList.add('hidden');
+    }
+
+    function showFeedback({ isCorrect, title, detail, audioText, topicId }) {
+      feedbackInner.className = isCorrect
+        ? 'max-w-2xl mx-auto p-4 sm:p-5 rounded-t-3xl shadow-2xl border-t-4 border-emerald-500 bg-emerald-50 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3'
+        : 'max-w-2xl mx-auto p-4 sm:p-5 rounded-t-3xl shadow-2xl border-t-4 border-amber-400 bg-amber-50 text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+      feedbackIcon.textContent = isCorrect ? '🎉' : '💡';
+      feedbackTitle.textContent = title;
+      feedbackDetail.textContent = detail;
+      feedbackNextBtn.className = isCorrect
+        ? 'btn-3d btn-3d-green rounded-2xl px-6 py-2.5 text-base font-display font-bold flex-1 sm:flex-none'
+        : 'btn-3d btn-3d-amber rounded-2xl px-6 py-2.5 text-base font-display font-bold flex-1 sm:flex-none';
+
+      feedbackListenBtn.onclick = () => playFrenchAudio(audioText, topicId, false);
+      feedbackNextBtn.onclick = () => {
+        hideFeedback();
+        advanceQuestion();
+      };
+      feedbackBar.classList.remove('hidden');
+    }
+
+    function getMissedWords() {
+      return getAllWords().filter(w => {
+        const st = state.wordStats[w.id];
+        return st && st.wrong > 0 && st.wrong >= st.correct;
+      });
+    }
+
+    function startDailyReview() {
+      const missed = getMissedWords();
+      const all = getAllWords();
+      const chosen = shuffle(missed).slice(0, 5);
+      while (chosen.length < 5 && chosen.length < all.length) {
+        const extra = all[Math.floor(Math.random() * all.length)];
+        if (!chosen.some(w => w.id === extra.id)) chosen.push(extra);
+      }
+      const modePattern = ['listen', 'quiz', 'builder', 'listen', 'pairs'];
+      const queue = chosen.map((w, idx) => {
+        const type = modePattern[idx % modePattern.length];
+        if (type === 'pairs') {
+          return { type: 'pairs', word: w, pairWords: shuffle(chosen).slice(0, Math.min(4, chosen.length)), retried: false };
+        }
+        return { type, word: w, retried: false };
+      });
+      activeLesson = {
+        id: 'review',
+        title: 'Daily Review',
+        emoji: '🔥',
+        pool: all,
+        queue,
+        currentIndex: 0,
+        xpEarned: 0,
+        correctFirstTry: 0,
+        totalInitial: queue.length
+      };
+      renderQuestion();
+    }
+
+    function startCustomLesson() {
+      if (state.customWords.length === 0) return;
+      const pool = state.customWords.map(w => ({
+        ...w,
+        ph: w.ph || '',
+        tiles: w.fr.split(/\s+/),
+        topicId: 'custom'
+      }));
+      const selected = shuffle(pool).slice(0, 6);
+      const modePattern = ['quiz', 'listen', 'builder', 'quiz', 'listen', 'pairs'];
+      const queue = selected.map((w, idx) => {
+        const type = modePattern[idx % modePattern.length];
+        if (type === 'pairs') {
+          return { type: 'pairs', word: w, pairWords: shuffle(pool).slice(0, Math.min(4, pool.length)), retried: false };
+        }
+        return { type, word: w, retried: false };
+      });
+      activeLesson = {
+        id: 'custom',
+        title: 'Custom Words',
+        emoji: '✨',
+        pool: pool.length >= 4 ? pool : getAllWords(),
+        queue,
+        currentIndex: 0,
+        xpEarned: 0,
+        correctFirstTry: 0,
+        totalInitial: queue.length
+      };
+      renderQuestion();
+    }
+
+    function startTopicLesson(topicId) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      if (!topic) return;
+      const selected = shuffle(topic.words).slice(0, 7);
+      const modePattern = ['quiz', 'listen', 'builder', 'pairs', 'quiz', 'listen', 'builder'];
+      const queue = selected.map((w, idx) => {
+        const type = modePattern[idx % modePattern.length];
+        const wordObj = { ...w, topicId: topic.id };
+        if (type === 'pairs') {
+          return { type: 'pairs', word: wordObj, pairWords: shuffle(topic.words).slice(0, 4).map(pw => ({ ...pw, topicId: topic.id })), retried: false };
+        }
+        return { type, word: wordObj, retried: false };
+      });
+      activeLesson = {
+        id: topic.id,
+        title: topic.title,
+        emoji: topic.emoji,
+        pool: topic.words.map(w => ({ ...w, topicId: topic.id })),
+        queue,
+        currentIndex: 0,
+        xpEarned: 0,
+        correctFirstTry: 0,
+        totalInitial: queue.length
+      };
+      renderQuestion();
+    }
+
+    function advanceQuestion() {
+      if (!activeLesson) return;
+      activeLesson.currentIndex += 1;
+      if (activeLesson.currentIndex >= activeLesson.queue.length) finishLesson();
+      else renderQuestion();
+    }
+
+    function handleAnswerResult(q, isCorrect, audioText, hintDetail) {
+      recordWordResult(q.word.id, isCorrect);
+      if (isCorrect) {
+        if (!q.retried) activeLesson.correctFirstTry += 1;
+        activeLesson.xpEarned += q.retried ? 5 : 10;
+        playFrenchAudio(audioText, q.word.topicId || activeLesson.id, false);
+        showFeedback({
+          isCorrect: true,
+          title: shuffle(['Bravo !', 'Super !', 'Magnifique !', 'C’est génial !'])[0],
+          detail: hintDetail,
+          audioText,
+          topicId: q.word.topicId || activeLesson.id
+        });
+      } else {
+        playFrenchAudio(audioText, q.word.topicId || activeLesson.id, true);
+        if (!q.retried) activeLesson.queue.push({ ...q, retried: true });
+        showFeedback({
+          isCorrect: false,
+          title: 'Good try! We’ll practise this one again.',
+          detail: hintDetail,
+          audioText,
+          topicId: q.word.topicId || activeLesson.id
+        });
+      }
+    }
+
+    /*************************************************************************
+     * 7. VIEWS: QUEST MAP & 4 GAME MODES
+     *************************************************************************/
+    function renderHome() {
+      hideFeedback();
+      activeLesson = null;
+      updateHeaderStats();
+
+      const missedCount = getMissedWords().length;
+      const totalStars = Object.values(state.topicStars).reduce((a, b) => a + b, 0);
+      const offsets = ['translate-x-0', '-translate-x-10 sm:-translate-x-16', '-translate-x-16 sm:-translate-x-24', '-translate-x-8 sm:-translate-x-12', 'translate-x-2', 'translate-x-12 sm:translate-x-20', 'translate-x-16 sm:translate-x-24', 'translate-x-8 sm:translate-x-12'];
+
+      viewContainer.innerHTML = `
+        <section class="animate-pop space-y-6 pb-8">
+          <!-- Special Daily Review Banner Node -->
+          <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 rounded-3xl p-4 sm:p-5 text-white shadow-lg flex items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="bg-white/25 text-white text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Daily Review</span>
+                ${missedCount > 0 ? `<span class="bg-rose-600/80 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">${missedCount} to practise</span>` : ''}
+              </div>
+              <h1 class="font-display font-bold text-xl sm:text-2xl mt-1">5-Word Quick Mix 🔥</h1>
+              <p class="text-amber-50 text-xs sm:text-sm font-semibold">Brings back any tricky words so they stick!</p>
+            </div>
+            <button id="start-review-btn" class="btn-3d btn-3d-white rounded-2xl px-4 py-3 font-display font-bold text-orange-600 shrink-0 text-sm sm:text-base">
+              Play ▶
+            </button>
+          </div>
+
+          <!-- Controls Row -->
+          <div class="flex items-center justify-between px-1">
+            <div class="text-sm font-extrabold text-slate-600">
+              ⭐ ${totalStars} / ${TOPICS.length * 3} Stars
+            </div>
+            <button id="toggle-phonetics-btn" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-600 shadow-sm hover:bg-slate-50">
+              🗣️ Hints: <span class="${state.showPhonetics ? 'text-emerald-600' : 'text-slate-400'}">${state.showPhonetics ? 'ON' : 'OFF'}</span>
+            </button>
+          </div>
+
+          <!-- Winding Quest Map -->
+          <div class="relative flex flex-col items-center py-4 space-y-6">
+            ${TOPICS.map((topic, idx) => {
+              const unlocked = isTopicUnlocked(idx);
+              const stars = state.topicStars[topic.id] || 0;
+              const isCurrent = unlocked && stars === 0;
+              const offsetClass = offsets[idx % offsets.length];
+              return `
+                <div class="relative flex flex-col items-center ${offsetClass} transition-transform">
+                  ${stars > 0 ? `
+                    <div class="mb-1 flex items-center gap-0.5 text-sm">
+                      ${[1, 2, 3].map(n => `<span class="${n <= stars ? 'opacity-100' : 'opacity-25'}">⭐</span>`).join('')}
+                    </div>
+                  ` : ''}
+                  <button
+                    data-topic="${topic.id}"
+                    ${unlocked ? '' : 'disabled'}
+                    class="topic-node quest-node w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-3xl sm:text-4xl border-4 border-white ${
+                      unlocked
+                        ? `bg-gradient-to-br ${topic.color} ${isCurrent ? 'node-current-pulse' : ''}`
+                        : 'quest-node-locked'
+                    }"
+                    aria-label="${topic.title}"
+                  >
+                    ${unlocked ? topic.emoji : '🔒'}
+                  </button>
+                  <div class="mt-2 bg-white/90 border border-slate-200/80 shadow-sm rounded-xl px-3 py-1 text-center">
+                    <div class="font-display font-bold text-xs sm:text-sm text-slate-700 whitespace-nowrap">${idx + 1}. ${topic.title}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            <!-- Bonus Custom Words Node -->
+            <div class="pt-4 flex flex-col items-center">
+              <button id="start-custom-btn" class="quest-node w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-white bg-gradient-to-br from-fuchsia-400 to-purple-600 text-white ${state.customWords.length === 0 ? 'opacity-70' : ''}">
+                <span class="text-3xl">✨</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider mt-0.5">${state.customWords.length} words</span>
+              </button>
+              <div class="mt-2 bg-white/90 border border-purple-200 shadow-sm rounded-xl px-3 py-1 text-center">
+                <div class="font-display font-bold text-xs sm:text-sm text-purple-700">Bonus: Custom Words</div>
+                <div class="text-[10px] font-bold text-slate-400">${state.customWords.length > 0 ? 'Tap to play!' : 'Add in Parent Corner'}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('start-review-btn').onclick = () => startDailyReview();
+      document.getElementById('toggle-phonetics-btn').onclick = () => {
+        state.showPhonetics = !state.showPhonetics;
+        saveState();
+        renderHome();
+      };
+      document.querySelectorAll('.topic-node[data-topic]').forEach(btn => {
+        btn.onclick = () => startTopicLesson(btn.dataset.topic);
+      });
+      document.getElementById('start-custom-btn').onclick = () => {
+        if (state.customWords.length > 0) startCustomLesson();
+        else openParentModal();
+      };
+    }
+
+    function renderLessonChrome(progressPct, contentHtml) {
+      viewContainer.innerHTML = `
+        <section class="flex-1 flex flex-col animate-pop pb-28">
+          <div class="flex items-center gap-3 mb-4">
+            <button id="quit-lesson-btn" class="w-10 h-10 rounded-xl bg-white border-2 border-slate-200 text-slate-600 font-bold hover:bg-slate-100 flex items-center justify-center shrink-0">✕</button>
+            <div class="flex-1 bg-slate-200 h-4 rounded-full overflow-hidden p-0.5 shadow-inner">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-green-500 transition-all duration-500" style="width: ${Math.max(8, progressPct)}%"></div>
+            </div>
+            <div class="text-xs font-extrabold text-slate-500 whitespace-nowrap">
+              ${activeLesson.emoji} ${activeLesson.currentIndex + 1}/${activeLesson.queue.length}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-slate-100 flex-1 flex flex-col">
+            ${contentHtml}
+          </div>
+        </section>
+      `;
+      document.getElementById('quit-lesson-btn').onclick = () => renderHome();
+    }
+
+    function renderQuestion() {
+      const q = activeLesson.queue[activeLesson.currentIndex];
+      const pct = Math.round((activeLesson.currentIndex / activeLesson.queue.length) * 100);
+      if (q.type === 'listen') renderListenTap(q, pct);
+      else if (q.type === 'pairs') renderPictureMatch(q, pct);
+      else if (q.type === 'builder') renderWordBuilder(q, pct);
+      else renderMiniQuiz(q, pct);
+    }
+
+    /* GAME MODE 1: Listen & Tap */
+    function renderListenTap(q, pct) {
+      const options = shuffle([q.word, ...pickDistractors(q.word, activeLesson.pool, 3)]);
+      renderLessonChrome(pct, `
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">🎧 Listen & Tap</span>
+          ${q.retried ? `<span class="text-xs font-extrabold text-amber-600 bg-amber-100 px-2.5 py-1 rounded-full">🔁 Try again</span>` : ''}
+        </div>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800 text-center mt-2">Tap what you hear!</h2>
+        <div class="flex items-center justify-center gap-4 my-6">
+          <button id="audio-normal-btn" class="btn-3d btn-3d-blue rounded-3xl w-24 h-24 sm:w-28 sm:h-28 flex flex-col items-center justify-center gap-1">
+            <span class="text-4xl">🔊</span>
+            <span class="text-xs font-extrabold uppercase">Listen</span>
+          </button>
+          <button id="audio-slow-btn" class="btn-3d btn-3d-white rounded-3xl w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center gap-1">
+            <span class="text-3xl">🐢</span>
+            <span class="text-xs font-extrabold text-slate-600 uppercase">Slow</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-auto">
+          ${options.map(opt => `
+            <button data-id="${opt.id}" class="opt-btn btn-3d btn-3d-white rounded-2xl p-4 flex flex-col items-center justify-center text-center min-h-[100px]">
+              <span class="text-4xl mb-1">${opt.emoji}</span>
+              <span class="font-bold text-sm sm:text-base text-slate-700">${opt.en}</span>
+            </button>
+          `).join('')}
+        </div>
+      `);
+      setTimeout(() => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, false), 200);
+      document.getElementById('audio-normal-btn').onclick = () => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, false);
+      document.getElementById('audio-slow-btn').onclick = () => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, true);
+
+      let answered = false;
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const ok = btn.dataset.id === q.word.id;
+          btn.classList.add(ok ? 'correct' : 'wrong');
+          if (!ok) {
+            btn.classList.add('animate-shake');
+            const right = document.querySelector(`.opt-btn[data-id="${q.word.id}"]`);
+            if (right) right.classList.add('correct');
+          }
+          handleAnswerResult(q, ok, q.word.fr, `"${q.word.fr}" = ${q.word.en} ${q.word.ph ? `(${q.word.ph})` : ''}`);
+        };
+      });
+    }
+
+    /* GAME MODE 2: Picture Match (Tap Pairs) */
+    function renderPictureMatch(q, pct) {
+      const frCards = shuffle(q.pairWords.map(w => ({ id: w.id, fr: w.fr, ph: state.showPhonetics ? w.ph : '', topicId: w.topicId })));
+      const enCards = shuffle(q.pairWords.map(w => ({ id: w.id, label: `${w.emoji} ${w.en}` })));
+      let selFr = null;
+      let selEn = null;
+      const matched = new Set();
+
+      renderLessonChrome(pct, `
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">🔗 Picture Match</span>
+          <span id="pair-count" class="text-xs font-extrabold text-slate-500">0 / ${q.pairWords.length}</span>
+        </div>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800 text-center my-3">Match each French word with its picture!</h2>
+        <div class="grid grid-cols-2 gap-3 my-auto">
+          <div class="flex flex-col gap-3">
+            ${frCards.map(c => `
+              <button data-side="fr" data-id="${c.id}" class="pair-btn btn-3d btn-3d-white rounded-2xl p-3 text-center min-h-[72px] flex flex-col items-center justify-center">
+                <span class="font-display font-bold text-base sm:text-lg text-slate-800">${c.fr}</span>
+                ${c.ph ? `<span class="text-[11px] font-bold text-slate-400">${c.ph}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+          <div class="flex flex-col gap-3">
+            ${enCards.map(c => `
+              <button data-side="en" data-id="${c.id}" class="pair-btn btn-3d btn-3d-white rounded-2xl p-3 text-center min-h-[72px] flex items-center justify-center">
+                <span class="font-bold text-sm sm:text-base text-slate-700">${c.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `);
+
+      function check() {
+        if (!selFr || !selEn) return;
+        const frB = document.querySelector(`.pair-btn[data-side="fr"][data-id="${selFr}"]`);
+        const enB = document.querySelector(`.pair-btn[data-side="en"][data-id="${selEn}"]`);
+        if (selFr === selEn) {
+          matched.add(selFr);
+          recordWordResult(selFr, true);
+          frB.classList.remove('selected');
+          enB.classList.remove('selected');
+          frB.classList.add('correct', 'opacity-60');
+          enB.classList.add('correct', 'opacity-60');
+          frB.disabled = enB.disabled = true;
+          document.getElementById('pair-count').textContent = `${matched.size} / ${q.pairWords.length}`;
+          selFr = selEn = null;
+          if (matched.size === q.pairWords.length) {
+            activeLesson.correctFirstTry += 1;
+            activeLesson.xpEarned += 15;
+            showFeedback({
+              isCorrect: true,
+              title: 'All pairs matched! 🌟',
+              detail: 'Brilliant memory work!',
+              audioText: q.pairWords[0].fr,
+              topicId: q.pairWords[0].topicId || activeLesson.id
+            });
+          }
+        } else {
+          frB.classList.add('wrong', 'animate-shake');
+          enB.classList.add('wrong', 'animate-shake');
+          const oldF = frB, oldE = enB;
+          selFr = selEn = null;
+          setTimeout(() => {
+            oldF.classList.remove('selected', 'wrong', 'animate-shake');
+            oldE.classList.remove('selected', 'wrong', 'animate-shake');
+          }, 420);
+        }
+      }
+
+      document.querySelectorAll('.pair-btn').forEach(btn => {
+        btn.onclick = () => {
+          const { side, id } = btn.dataset;
+          if (matched.has(id)) return;
+          if (side === 'fr') {
+            const w = q.pairWords.find(x => x.id === id);
+            if (w) playFrenchAudio(w.fr, w.topicId || activeLesson.id, false);
+            document.querySelectorAll('.pair-btn[data-side="fr"]').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selFr = id;
+          } else {
+            document.querySelectorAll('.pair-btn[data-side="en"]').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selEn = id;
+          }
+          check();
+        };
+      });
+    }
+
+    /* GAME MODE 3: Word / Syllable Builder */
+    function renderWordBuilder(q, pct) {
+      const targetTiles = (q.word.tiles && q.word.tiles.length > 0) ? q.word.tiles : q.word.fr.split(/\s+/);
+      const extras = shuffle(
+        activeLesson.pool
+          .flatMap(w => w.tiles || w.fr.split(/\s+/))
+          .filter(t => !targetTiles.includes(t))
+      ).slice(0, 2);
+      const bank = shuffle([...targetTiles, ...extras]).map((text, idx) => ({ id: idx, text, used: false }));
+      let picked = [];
+
+      renderLessonChrome(pct, `
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">🧩 Word / Syllable Builder</span>
+        </div>
+        <div class="text-center my-2">
+          <div class="text-5xl mb-2">${q.word.emoji}</div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+            Build: <span class="text-emerald-600">“${q.word.en}”</span>
+          </h2>
+          <div class="mt-2 flex items-center justify-center gap-2">
+            <button id="builder-listen" class="text-xs font-extrabold text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">🔊 Listen</button>
+            <button id="builder-slow" class="text-xs font-extrabold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">🐢 Slow</button>
+          </div>
+        </div>
+        <div id="tray" class="min-h-[68px] rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-3 flex flex-wrap gap-2 items-center justify-center my-4"></div>
+        <div id="bank" class="flex flex-wrap gap-2.5 justify-center mb-5"></div>
+        <button id="check-builder" class="btn-3d btn-3d-green rounded-2xl py-3.5 text-lg font-display font-bold mt-auto w-full opacity-50" disabled>Check Answer</button>
+      `);
+
+      document.getElementById('builder-listen').onclick = () => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, false);
+      document.getElementById('builder-slow').onclick = () => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, true);
+
+      const tray = document.getElementById('tray');
+      const bankEl = document.getElementById('bank');
+      const checkBtn = document.getElementById('check-builder');
+
+      function draw() {
+        tray.innerHTML = picked.length === 0
+          ? `<span class="text-xs font-bold text-slate-400">Tap tiles below in order...</span>`
+          : picked.map(t => `<button data-id="${t.id}" class="tray-t btn-3d btn-3d-white selected rounded-xl px-3.5 py-2 font-display font-bold text-base">${t.text}</button>`).join('');
+        checkBtn.disabled = picked.length === 0;
+        checkBtn.classList.toggle('opacity-50', picked.length === 0);
+
+        bankEl.innerHTML = bank.map(t => `
+          <button data-id="${t.id}" class="bank-t btn-3d btn-3d-white rounded-xl px-4 py-2.5 font-display font-bold text-base ${t.used ? 'opacity-25 pointer-events-none' : ''}">${t.text}</button>
+        `).join('');
+
+        document.querySelectorAll('.bank-t').forEach(b => b.onclick = () => {
+          const item = bank.find(x => x.id === Number(b.dataset.id));
+          if (item && !item.used) { item.used = true; picked.push(item); draw(); }
+        });
+        document.querySelectorAll('.tray-t').forEach(b => b.onclick = () => {
+          const item = bank.find(x => x.id === Number(b.dataset.id));
+          if (item) { item.used = false; picked = picked.filter(x => x.id !== item.id); draw(); }
+        });
+      }
+      draw();
+
+      checkBtn.onclick = () => {
+        checkBtn.disabled = true;
+        const ok = picked.map(x => x.text).join('|') === targetTiles.join('|');
+        handleAnswerResult(q, ok, q.word.fr, `${q.word.fr} = "${q.word.en}"`);
+      };
+    }
+
+    /* GAME MODE 4: Mini-Quiz */
+    function renderMiniQuiz(q, pct) {
+      const options = shuffle([q.word, ...pickDistractors(q.word, activeLesson.pool, 3)]);
+      renderLessonChrome(pct, `
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">⚡ Mini-Quiz</span>
+          ${q.retried ? `<span class="text-xs font-extrabold text-amber-600 bg-amber-100 px-2.5 py-1 rounded-full">🔁 Try again</span>` : ''}
+        </div>
+        <div class="text-center my-5">
+          <div class="inline-flex items-center gap-2 bg-sky-50 border border-sky-200 rounded-2xl px-4 py-2 mb-3">
+            <button id="quiz-listen" class="text-2xl">🔊</button>
+            <span class="font-display font-bold text-2xl sm:text-3xl text-slate-800">${q.word.fr}</span>
+            <button id="quiz-slow" class="text-xl ml-1" title="Slow">🐢</button>
+          </div>
+          ${state.showPhonetics && q.word.ph ? `<div class="text-xs font-extrabold text-slate-400 mb-1">Say it like: ${q.word.ph}</div>` : ''}
+          <h2 class="font-display font-bold text-lg sm:text-xl text-slate-600 mt-1">What does this mean?</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto">
+          ${options.map(opt => `
+            <button data-id="${opt.id}" class="quiz-btn btn-3d btn-3d-white rounded-2xl p-4 flex items-center gap-3 text-left min-h-[72px]">
+              <span class="text-3xl shrink-0">${opt.emoji}</span>
+              <span class="font-bold text-base text-slate-800">${opt.en}</span>
+            </button>
+          `).join('')}
+        </div>
+      `);
+      document.getElementById('quiz-listen').onclick = () => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, false);
+      document.getElementById('quiz-slow').onclick = () => playFrenchAudio(q.word.fr, q.word.topicId || activeLesson.id, true);
+
+      let answered = false;
+      document.querySelectorAll('.quiz-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const ok = btn.dataset.id === q.word.id;
+          btn.classList.add(ok ? 'correct' : 'wrong');
+          if (!ok) {
+            btn.classList.add('animate-shake');
+            const right = document.querySelector(`.quiz-btn[data-id="${q.word.id}"]`);
+            if (right) right.classList.add('correct');
+          }
+          handleAnswerResult(q, ok, q.word.fr, `${q.word.emoji} ${q.word.fr} = ${q.word.en}`);
+        };
+      });
+    }
+
+    function finishLesson() {
+      updateStreak();
+      const ratio = activeLesson.correctFirstTry / Math.max(1, activeLesson.totalInitial);
+      const starsEarned = ratio >= 0.85 ? 3 : ratio >= 0.6 ? 2 : 1;
+      const bonusXp = 20;
+      const totalXp = activeLesson.xpEarned + bonusXp;
+      state.xp += totalXp;
+
+      if (activeLesson.id !== 'review' && activeLesson.id !== 'custom') {
+        const prev = state.topicStars[activeLesson.id] || 0;
+        if (starsEarned > prev) state.topicStars[activeLesson.id] = starsEarned;
+      }
+      saveState();
+      updateHeaderStats();
+      launchConfetti();
+
+      viewContainer.innerHTML = `
+        <section class="bg-white rounded-3xl p-7 shadow-lg border-2 border-emerald-200 text-center animate-pop space-y-5 my-auto">
+          <div class="text-7xl animate-float">🏆</div>
+          <div>
+            <h1 class="font-display font-bold text-3xl text-slate-800">Quest Complete!</h1>
+            <p class="text-slate-500 font-bold mt-1">You finished <span class="text-emerald-600">${activeLesson.title}</span></p>
+            <div class="text-3xl mt-2">
+              ${[1, 2, 3].map(n => `<span class="${n <= starsEarned ? '' : 'opacity-20'}">⭐</span>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+              <div class="text-2xl font-display font-bold text-sky-600">+${totalXp}</div>
+              <div class="text-xs font-extrabold text-sky-700 uppercase">XP Earned</div>
+            </div>
+            <div class="bg-orange-50 border border-orange-200 rounded-2xl p-3">
+              <div class="text-2xl font-display font-bold text-orange-600">${state.streak} 🔥</div>
+              <div class="text-xs font-extrabold text-orange-700 uppercase">Day Streak</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2 justify-center">
+            <button id="replay-btn" class="btn-3d btn-3d-blue rounded-2xl px-6 py-3.5 font-display font-bold text-lg">🔁 Play Again</button>
+            <button id="map-btn" class="btn-3d btn-3d-green rounded-2xl px-6 py-3.5 font-display font-bold text-lg">🗺️ Quest Map</button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('replay-btn').onclick = () => {
+        if (activeLesson.id === 'review') startDailyReview();
+        else if (activeLesson.id === 'custom') startCustomLesson();
+        else startTopicLesson(activeLesson.id);
+      };
+      document.getElementById('map-btn').onclick = () => renderHome();
+    }
+
+    /*************************************************************************
+     * 8. PARENT CORNER (Math Gate, Custom Words, Missed Words, Export/Import)
+     *************************************************************************/
+    const parentModal = document.getElementById('parent-modal');
+    const parentModalBody = document.getElementById('parent-modal-body');
+    let parentUnlocked = false;
+    let gateAnswer = 12;
+
+    function openParentModal() {
+      parentModal.classList.remove('hidden');
+      parentModal.classList.add('flex');
+      if (!parentUnlocked) renderParentGate();
+      else renderParentDashboard();
+    }
+
+    function closeParentModal() {
+      parentModal.classList.add('hidden');
+      parentModal.classList.remove('flex');
+    }
+
+    function renderParentGate() {
+      const a = 4 + Math.floor(Math.random() * 6);
+      const b = 3 + Math.floor(Math.random() * 6);
+      gateAnswer = a + b;
+      parentModalBody.innerHTML = `
+        <div class="text-center py-6 space-y-4">
+          <div class="text-5xl">🔐</div>
+          <h3 class="font-display font-bold text-xl text-slate-800">Grown-Ups Only!</h3>
+          <p class="text-sm font-semibold text-slate-500">Quick check: What is <strong>${a} + ${b}</strong>?</p>
+          <div class="flex items-center justify-center gap-2">
+            <input id="gate-input" type="number" inputmode="numeric" class="w-24 text-center font-display font-bold text-xl border-2 border-slate-300 rounded-xl py-2 focus:border-sky-500 focus:outline-none" />
+            <button id="gate-submit" class="btn-3d btn-3d-blue rounded-xl px-5 py-2.5 font-display font-bold">Unlock</button>
+          </div>
+          <p id="gate-err" class="text-xs font-bold text-rose-500 hidden">Oops, try that sum again!</p>
+        </div>
+      `;
+      const input = document.getElementById('gate-input');
+      input.focus();
+      const checkGate = () => {
+        if (Number(input.value) === gateAnswer) {
+          parentUnlocked = true;
+          renderParentDashboard();
+        } else {
+          document.getElementById('gate-err').classList.remove('hidden');
+        }
+      };
+      document.getElementById('gate-submit').onclick = checkGate;
+      input.onkeydown = (e) => { if (e.key === 'Enter') checkGate(); };
+    }
+
+    function renderParentDashboard() {
+      const missed = getMissedWords();
+      parentModalBody.innerHTML = `
+        <!-- Custom Word Manager -->
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-purple-800">✨ Custom Word List (${state.customWords.length})</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="cw-fr" type="text" placeholder="French (e.g. le dragon)" class="border border-purple-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-purple-500" />
+            <input id="cw-en" type="text" placeholder="English (e.g. the dragon)" class="border border-purple-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-purple-500" />
+            <input id="cw-emoji" type="text" placeholder="Emoji (🐉)" class="border border-purple-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-purple-500" />
+          </div>
+          <button id="add-cw-btn" class="btn-3d btn-3d-purple rounded-xl px-4 py-2 text-xs font-extrabold">+ Add Custom Word</button>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${state.customWords.map(w => `
+              <span class="inline-flex items-center gap-1.5 bg-white border border-purple-200 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-700">
+                ${w.emoji} ${w.fr} (${w.en})
+                <button data-del="${w.id}" class="del-cw text-rose-500 font-extrabold ml-1 hover:text-rose-700">✕</button>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Missed Words -->
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-amber-700 mb-2">Words Needing Practice (${missed.length})</h3>
+          ${missed.length === 0
+            ? `<p class="text-xs font-semibold text-slate-500 bg-slate-50 rounded-xl p-3">No missed words right now!</p>`
+            : `<div class="flex flex-wrap gap-1.5">
+                ${missed.map(w => `<span class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-2.5 py-1 text-xs font-bold">${w.emoji} ${w.fr} (${w.en})</span>`).join('')}
+              </div>`
+          }
+        </div>
+
+        <!-- Export / Import JSON -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-700">💾 Backup / Move Progress (JSON)</h3>
+          <textarea id="json-box" rows="3" class="w-full font-mono text-[11px] border border-slate-300 rounded-xl p-2 bg-white">${JSON.stringify(state)}</textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="copy-json-btn" class="btn-3d btn-3d-white rounded-xl px-3 py-1.5 text-xs font-extrabold">Copy Backup</button>
+            <button id="import-json-btn" class="btn-3d btn-3d-blue rounded-xl px-3 py-1.5 text-xs font-extrabold">Import JSON</button>
+          </div>
+          <p id="json-msg" class="text-xs font-bold text-emerald-600 hidden"></p>
+        </div>
+
+        <!-- Toggles & Reset -->
+        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700 cursor-pointer">
+            <input id="unlock-all-toggle" type="checkbox" ${state.unlockAll ? 'checked' : ''} class="w-4 h-4 accent-sky-600" />
+            Unlock All Nodes
+          </label>
+          <button id="reset-all-btn" class="text-xs font-extrabold text-rose-600 hover:text-rose-700 underline">
+            Reset All Progress
+          </button>
+        </div>
+      `;
+
+      document.getElementById('add-cw-btn').onclick = () => {
+        const fr = document.getElementById('cw-fr').value.trim();
+        const en = document.getElementById('cw-en').value.trim();
+        const emoji = document.getElementById('cw-emoji').value.trim() || '⭐';
+        if (!fr || !en) return;
+        state.customWords.push({ id: `cw_${Date.now()}`, fr, en, emoji, ph: '' });
+        saveState();
+        renderParentDashboard();
+        renderHome();
+      };
+
+      document.querySelectorAll('.del-cw').forEach(btn => {
+        btn.onclick = () => {
+          state.customWords = state.customWords.filter(w => w.id !== btn.dataset.del);
+          saveState();
+          renderParentDashboard();
+          renderHome();
+        };
+      });
+
+      document.getElementById('copy-json-btn').onclick = () => {
+        const box = document.getElementById('json-box');
+        box.select();
+        document.execCommand('copy');
+        const msg = document.getElementById('json-msg');
+        msg.textContent = 'Copied backup JSON to clipboard!';
+        msg.classList.remove('hidden');
+      };
+
+      document.getElementById('import-json-btn').onclick = () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('json-box').value);
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          updateHeaderStats();
+          renderHome();
+          renderParentDashboard();
+          const msg = document.getElementById('json-msg');
+          msg.textContent = 'Progress imported!';
+          msg.classList.remove('hidden');
+        } catch (e) {
+          const msg = document.getElementById('json-msg');
+          msg.textContent = 'Invalid JSON — please check and try again.';
+          msg.className = 'text-xs font-bold text-rose-600';
+        }
+      };
+
+      document.getElementById('unlock-all-toggle').onchange = (e) => {
+        state.unlockAll = e.target.checked;
+        saveState();
+        renderHome();
+      };
+
+      document.getElementById('reset-all-btn').onclick = () => {
+        state = defaultState();
+        saveState();
+        updateHeaderStats();
+        renderParentDashboard();
+        renderHome();
+      };
+    }
+
+    /*************************************************************************
+     * 9. BOOTSTRAP
+     *************************************************************************/
+    document.getElementById('brand-home-btn').onclick = () => renderHome();
+    document.getElementById('open-parent-btn').onclick = () => openParentModal();
+    document.getElementById('close-parent-btn').onclick = () => closeParentModal();
+    parentModal.onclick = (e) => { if (e.target === parentModal) closeParentModal(); };
+    window.addEventListener('DOMContentLoaded', () => renderHome());
+  </script>
+</body>
+</html>
