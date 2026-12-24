@@ -18,7 +18,6 @@
       --green-dark: #15803D;
       --amber: #F59E0B;
       --red: #EF4444;
-      --purple: #7C3AED;
       --radius: 18px;
       --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
@@ -35,7 +34,6 @@
       flex-direction: column;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -61,23 +59,8 @@
       cursor: pointer;
     }
 
-    .stats {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .pill {
-      background: #F1F5F9;
-      padding: 5px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
+    .stats { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; }
+    .pill { background: #F1F5F9; padding: 5px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
     .pill.xp { background: #FEF3C7; color: #B45309; }
     .pill.coins { background: #DCFCE7; color: #166534; }
     .pill.streak { background: #FFEDD5; color: #C2410C; }
@@ -93,18 +76,8 @@
       color: var(--text);
     }
 
-    .icon-btn:active { transform: scale(0.96); }
+    main { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 14px 90px; flex: 1; }
 
-    /* Container */
-    main {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px 14px 90px;
-      flex: 1;
-    }
-
-    /* Profile & Avatar Banner */
     .hero-card {
       background: linear-gradient(135deg, #0284C7, #2563EB);
       color: #FFF;
@@ -118,311 +91,74 @@
       margin-bottom: 18px;
     }
 
-    .avatar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .avatar-wrap { display: flex; align-items: center; gap: 12px; }
     .avatar-badge {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
+      width: 62px; height: 62px; border-radius: 50%;
       background: rgba(255,255,255,0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      position: relative;
-      border: 3px solid rgba(255,255,255,0.65);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; position: relative; border: 3px solid rgba(255,255,255,0.65);
     }
-
-    .avatar-hat {
-      position: absolute;
-      top: -12px;
-      font-size: 1.25rem;
-    }
-
-    .avatar-glasses {
-      position: absolute;
-      bottom: -4px;
-      right: -4px;
-      font-size: 1.1rem;
-      background: #FFF;
-      border-radius: 50%;
-      padding: 1px 3px;
-    }
-
-    .profile-select {
-      background: rgba(255,255,255,0.2);
-      color: #FFF;
-      border: 1px solid rgba(255,255,255,0.45);
-      border-radius: 10px;
-      padding: 4px 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
+    .avatar-hat { position: absolute; top: -12px; font-size: 1.25rem; }
+    .avatar-glasses { position: absolute; bottom: -4px; right: -4px; font-size: 1.1rem; background: #FFF; border-radius: 50%; padding: 1px 3px; }
+    .profile-select { background: rgba(255,255,255,0.2); color: #FFF; border: 1px solid rgba(255,255,255,0.45); border-radius: 10px; padding: 4px 8px; font-weight: 700; font-size: 0.9rem; }
     .profile-select option { color: #0F172A; }
 
-    /* Nav Tabs */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #FFF;
-      border-top: 2px solid #E2E8F0;
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
-      z-index: 20;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #FFF; border-top: 2px solid #E2E8F0;
+      display: flex; justify-content: space-around; padding: 8px 6px; z-index: 20;
     }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 12px;
-      border-radius: 12px;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background: #E0F2FE;
-    }
-
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.75rem; font-weight: 700; color: var(--muted); cursor: pointer; padding: 4px 12px; border-radius: 12px; }
+    .nav-btn.active { color: var(--primary); background: #E0F2FE; }
     .nav-btn span.ico { font-size: 1.25rem; }
 
-    /* Quest Map */
-    .review-banner {
-      background: #FFF;
-      border: 2px solid #FDE68A;
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
+    .review-banner { background: #FFF; border: 2px solid #FDE68A; border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .quest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 
-    .quest-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-    }
-
-    .topic-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 14px 12px;
-      text-align: center;
-      border: 2px solid #E2E8F0;
-      border-bottom: 5px solid #CBD5E1;
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-
-    .topic-card:active { transform: translateY(2px); }
+    .topic-card { background: var(--card); border-radius: var(--radius); padding: 14px 12px; text-align: center; border: 2px solid #E2E8F0; border-bottom: 5px solid #CBD5E1; cursor: pointer; }
     .topic-card.completed { border-color: #86EFAC; border-bottom-color: #22C55E; }
-    .topic-card.locked { opacity: 0.6; filter: grayscale(0.5); }
-
     .topic-emoji { font-size: 2.2rem; margin-bottom: 4px; }
     .topic-title { font-weight: 800; font-size: 0.98rem; }
     .topic-stars { font-size: 0.95rem; margin-top: 4px; color: var(--amber); }
 
-    /* Buttons */
-    .btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.08s;
-    }
-
-    .btn:active { transform: translateY(2px); }
+    .btn { border: none; border-radius: 14px; padding: 12px 18px; font-weight: 800; font-size: 0.98rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: var(--primary); color: #FFF; border-bottom: 4px solid var(--primary-dark); }
     .btn-green { background: var(--green); color: #FFF; border-bottom: 4px solid var(--green-dark); }
     .btn-amber { background: var(--amber); color: #FFF; border-bottom: 4px solid #D97706; }
     .btn-ghost { background: #F1F5F9; color: var(--text); border: 2px solid #CBD5E1; }
     .btn-sm { padding: 7px 12px; font-size: 0.85rem; border-radius: 10px; }
 
-    /* Game View */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      border: 2px solid #E2E8F0;
-    }
+    .card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); border: 2px solid #E2E8F0; }
+    .progress-wrap { height: 12px; background: #E2E8F0; border-radius: 999px; overflow: hidden; flex: 1; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #22C55E, #16A34A); width: 0%; transition: width 0.25s ease; }
+    .audio-row { display: flex; gap: 8px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 
-    .progress-wrap {
-      height: 12px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #22C55E, #16A34A);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .audio-row {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin: 14px 0;
-      flex-wrap: wrap;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .opt-btn {
-      background: #F8FAFC;
-      border: 2px solid #CBD5E1;
-      border-bottom: 4px solid #94A3B8;
-      border-radius: 14px;
-      padding: 14px 10px;
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
+    .opt-btn { background: #F8FAFC; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; border-radius: 14px; padding: 16px 12px; font-weight: 800; font-size: 1.05rem; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; gap: 4px; }
     .opt-btn.correct { background: #DCFCE7; border-color: #22C55E; border-bottom-color: #15803D; color: #166534; }
     .opt-btn.wrong { background: #FEE2E2; border-color: #EF4444; border-bottom-color: #B91C1C; color: #991B1B; }
 
-    .tile-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin: 12px 0;
-      min-height: 46px;
-      padding: 8px;
-      border-radius: 12px;
-      background: #F8FAFC;
-      border: 2px dashed #CBD5E1;
-    }
+    .tile-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; min-height: 46px; padding: 8px; border-radius: 12px; background: #F8FAFC; border: 2px dashed #CBD5E1; }
+    .tile { background: #FFF; border: 2px solid #94A3B8; border-bottom: 4px solid #64748B; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer; font-size: 1rem; }
 
-    .tile {
-      background: #FFF;
-      border: 2px solid #94A3B8;
-      border-bottom: 4px solid #64748B;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    .feedback-bar {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .feedback-bar { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .feedback-bar.ok { background: #DCFCE7; color: #166534; }
     .feedback-bar.no { background: #FEE2E2; color: #991B1B; }
 
-    /* Shop & Stickers */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .shop-item {
-      background: #F8FAFC;
-      border: 2px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 10px;
-      text-align: center;
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 10px; }
+    .shop-item { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px; padding: 10px; text-align: center; }
     .shop-item.owned { border-color: #22C55E; background: #F0FDF4; }
     .shop-item .big { font-size: 2rem; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15,23,42,0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
+    .modal { background: #FFF; border-radius: var(--radius); max-width: 540px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.25); }
 
-    .modal {
-      background: #FFF;
-      border-radius: var(--radius);
-      max-width: 520px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 2px solid #CBD5E1;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      margin-top: 4px;
-    }
-
+    input, textarea, select { width: 100%; padding: 9px 11px; border: 2px solid #CBD5E1; border-radius: 10px; font-size: 0.95rem; font-family: inherit; margin-top: 4px; }
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.88rem; }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    /* Confetti Canvas */
-    #confetti {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-    }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
   </style>
 </head>
 <body>
@@ -431,15 +167,14 @@
   <header>
     <div class="brand" onclick="showTab('map')">🇫🇷 French Quest</div>
     <div class="stats">
-      <div class="pill streak" title="Daily Streak">🔥 <span id="stat-streak">0</span></div>
-      <div class="pill xp" title="XP">⭐ <span id="stat-xp">0</span></div>
-      <div class="pill coins" title="Coins">🪙 <span id="stat-coins">0</span></div>
+      <div class="pill streak">🔥 <span id="stat-streak">0</span></div>
+      <div class="pill xp">⭐ <span id="stat-xp">0</span></div>
+      <div class="pill coins">🪙 <span id="stat-coins">0</span></div>
       <button class="icon-btn" onclick="openParentGate()">🔒 Parent</button>
     </div>
   </header>
 
   <main>
-    <!-- Hero / Profile -->
     <section class="hero-card" id="hero-card">
       <div class="avatar-wrap">
         <div class="avatar-badge">
@@ -452,36 +187,31 @@
           <select id="profile-select" class="profile-select" onchange="switchProfile(this.value)"></select>
         </div>
       </div>
-      <button class="btn btn-amber btn-sm" onclick="startDailyReview()">🎯 Daily Review (<span id="due-count">0</span>)</button>
+      <button class="btn btn-amber btn-sm" onclick="startDailyReview()">🎯 Review (<span id="due-count">0</span>)</button>
     </section>
 
-    <!-- MAP TAB -->
     <section id="tab-map">
       <div class="review-banner">
         <div>
-          <div style="font-weight:800;">Ready to level up?</div>
-          <div class="muted">Play a round to earn XP, coins & stickers!</div>
+          <div style="font-weight:800;">Sentence Lab</div>
+          <div class="muted">Build real French sentences tile by tile.</div>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="startSentenceMode()">🧩 Sentences</button>
+        <button class="btn btn-primary btn-sm" onclick="startSentenceMode()">🧩 Play</button>
       </div>
       <div id="quest-grid" class="quest-grid"></div>
     </section>
 
-    <!-- SHOP & STICKERS TAB -->
     <section id="tab-shop" class="hidden">
       <div class="card" style="margin-bottom:14px;">
         <h3 style="margin:0 0 6px;">🧢 Avatar Shop</h3>
-        <div class="muted">Spend coins earned from lessons to customise your explorer!</div>
         <div id="shop-grid" class="grid-3"></div>
       </div>
       <div class="card">
         <h3 style="margin:0 0 6px;">📒 Sticker Book</h3>
-        <div class="muted">Earn stickers by completing topics and streaks.</div>
         <div id="sticker-grid" class="grid-3"></div>
       </div>
     </section>
 
-    <!-- GAME VIEW -->
     <section id="tab-game" class="hidden">
       <div class="row" style="margin-bottom:12px;">
         <button class="icon-btn" onclick="exitGame()">✖</button>
@@ -493,18 +223,11 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-map" onclick="showTab('map')">
-      <span class="ico">🗺️</span><span>Quest</span>
-    </button>
-    <button class="nav-btn" id="nav-sentences" onclick="startSentenceMode()">
-      <span class="ico">🧩</span><span>Sentences</span>
-    </button>
-    <button class="nav-btn" id="nav-shop" onclick="showTab('shop')">
-      <span class="ico">🎁</span><span>Shop</span>
-    </button>
+    <button class="nav-btn active" id="nav-map" onclick="showTab('map')"><span class="ico">🗺️</span><span>Quest</span></button>
+    <button class="nav-btn" id="nav-sentences" onclick="startSentenceMode()"><span class="ico">🧩</span><span>Sentences</span></button>
+    <button class="nav-btn" id="nav-shop" onclick="showTab('shop')"><span class="ico">🎁</span><span>Shop</span></button>
   </nav>
 
-  <!-- PARENT GATE MODAL -->
   <div class="modal-backdrop" id="parent-modal">
     <div class="modal">
       <div class="row" style="justify-content:space-between;margin-bottom:10px;">
@@ -512,7 +235,6 @@
         <button class="icon-btn" onclick="closeParentModal()">Close</button>
       </div>
 
-      <!-- Math Gate -->
       <div id="parent-gate">
         <p class="muted">Quick check for grown-ups:</p>
         <div style="font-size:1.25rem;font-weight:800;margin-bottom:8px;" id="gate-q">7 + 8 = ?</div>
@@ -523,13 +245,19 @@
         <div id="gate-err" style="color:var(--red);font-weight:700;margin-top:6px;"></div>
       </div>
 
-      <!-- Parent Controls -->
       <div id="parent-controls" class="hidden">
         <h4 style="margin:8px 0 4px;">👶 Profiles</h4>
         <div class="row">
           <input type="text" id="new-profile-name" placeholder="Add child name..." style="flex:1;" />
           <button class="btn btn-green btn-sm" onclick="addProfile()">Add</button>
         </div>
+
+        <hr style="margin:14px 0;border:none;border-top:2px solid #F1F5F9;" />
+
+        <h4 style="margin:8px 0 4px;">🎧 Local MP3 Override (Device Only)</h4>
+        <p class="muted" style="margin:4px 0 8px;">GitHub Pages can't accept permanent uploads from a browser, but you can pick local MP3s here to test immediately in this session.</p>
+        <input type="file" id="local-audio-input" accept="audio/mpeg,audio/mp3" multiple webkitdirectory onchange="loadLocalAudio(this.files)" />
+        <div id="local-audio-status" class="muted" style="margin-top:4px;"></div>
 
         <hr style="margin:14px 0;border:none;border-top:2px solid #F1F5F9;" />
 
@@ -546,13 +274,6 @@
 
         <hr style="margin:14px 0;border:none;border-top:2px solid #F1F5F9;" />
 
-        <h4 style="margin:8px 0 4px;">🎧 Offline Audio Cache</h4>
-        <p class="muted" style="margin:4px 0 8px;">MP3s placed in <code>./audio/<topic>/<slug>.mp3</code> play automatically. Tap below to cache available clips for offline use.</p>
-        <button class="btn btn-ghost btn-sm" onclick="precacheAudio()">Pre-cache Audio Clips</button>
-        <span id="cache-status" class="muted" style="margin-left:8px;"></span>
-
-        <hr style="margin:14px 0;border:none;border-top:2px solid #F1F5F9;" />
-
         <h4 style="margin:8px 0 4px;">💾 Backup / Transfer Progress (JSON)</h4>
         <textarea id="json-box" rows="3" placeholder="Exported JSON appears here..."></textarea>
         <div class="row" style="margin-top:8px;">
@@ -565,136 +286,120 @@
   </div>
 
   <script>
-    // --- CURRICULUM DATA ---
     const TOPICS = [
       {
         id: "greetings", title: "Greetings", emoji: "👋",
         words: [
-          { fr: "bonjour", en: "hello", emoji: "👋" },
-          { fr: "au revoir", en: "goodbye", emoji: "🙋" },
-          { fr: "merci", en: "thank you", emoji: "🙏" },
-          { fr: "s'il vous plaît", en: "please", emoji: "😊" },
-          { fr: "oui", en: "yes", emoji: "👍" },
-          { fr: "non", en: "no", emoji: "👎" },
-          { fr: "salut", en: "hi", emoji: "✌️" },
-          { fr: "bonne nuit", en: "good night", emoji: "🌙" }
+          { fr: "bonjour", en: "hello", emoji: "👋" }, { fr: "au revoir", en: "goodbye", emoji: "🙋" },
+          { fr: "merci", en: "thank you", emoji: "🙏" }, { fr: "s'il vous plaît", en: "please", emoji: "😊" },
+          { fr: "oui", en: "yes", emoji: "👍" }, { fr: "non", en: "no", emoji: "👎" },
+          { fr: "salut", en: "hi", emoji: "✌️" }, { fr: "bonne nuit", en: "good night", emoji: "🌙" },
+          { fr: "bon matin", en: "good morning", emoji: "🌅" }, { fr: "excusez-moi", en: "excuse me", emoji: "🙇" }
         ]
       },
       {
         id: "numbers", title: "Numbers", emoji: "🔢",
         words: [
-          { fr: "un", en: "one", emoji: "1️⃣" },
-          { fr: "deux", en: "two", emoji: "2️⃣" },
-          { fr: "trois", en: "three", emoji: "3️⃣" },
-          { fr: "quatre", en: "four", emoji: "4️⃣" },
-          { fr: "cinq", en: "five", emoji: "5️⃣" },
-          { fr: "six", en: "six", emoji: "6️⃣" },
-          { fr: "sept", en: "seven", emoji: "7️⃣" },
-          { fr: "huit", en: "eight", emoji: "8️⃣" }
+          { fr: "un", en: "1", emoji: "1️⃣" }, { fr: "deux", en: "2", emoji: "2️⃣" },
+          { fr: "trois", en: "3", emoji: "3️⃣" }, { fr: "quatre", en: "4", emoji: "4️⃣" },
+          { fr: "cinq", en: "5", emoji: "5️⃣" }, { fr: "six", en: "6", emoji: "6️⃣" },
+          { fr: "sept", en: "7", emoji: "7️⃣" }, { fr: "huit", en: "8", emoji: "8️⃣" },
+          { fr: "neuf", en: "9", emoji: "9️⃣" }, { fr: "dix", en: "10", emoji: "🔟" }
         ]
       },
       {
         id: "colours", title: "Colours", emoji: "🎨",
         words: [
-          { fr: "rouge", en: "red", emoji: "🔴" },
-          { fr: "bleu", en: "blue", emoji: "🔵" },
-          { fr: "vert", en: "green", emoji: "🟢" },
-          { fr: "jaune", en: "yellow", emoji: "🟡" },
-          { fr: "orange", en: "orange", emoji: "🟠" },
-          { fr: "violet", en: "purple", emoji: "🟣" },
-          { fr: "noir", en: "black", emoji: "⚫" },
-          { fr: "blanc", en: "white", emoji: "⚪" }
+          { fr: "rouge", en: "red", emoji: "🔴" }, { fr: "bleu", en: "blue", emoji: "🔵" },
+          { fr: "vert", en: "green", emoji: "🟢" }, { fr: "jaune", en: "yellow", emoji: "🟡" },
+          { fr: "orange", en: "orange", emoji: "🟠" }, { fr: "violet", en: "purple", emoji: "🟣" },
+          { fr: "noir", en: "black", emoji: "⚫" }, { fr: "blanc", en: "white", emoji: "⚪" },
+          { fr: "rose", en: "pink", emoji: "🩷" }, { fr: "marron", en: "brown", emoji: "🤎" }
         ]
       },
       {
         id: "animals", title: "Animals", emoji: "🐾",
         words: [
-          { fr: "le chat", en: "cat", emoji: "🐱" },
-          { fr: "le chien", en: "dog", emoji: "🐶" },
-          { fr: "le lion", en: "lion", emoji: "🦁" },
-          { fr: "le lapin", en: "rabbit", emoji: "🐰" },
-          { fr: "l'oiseau", en: "bird", emoji: "🐦" },
-          { fr: "le poisson", en: "fish", emoji: "🐟" },
-          { fr: "le cheval", en: "horse", emoji: "🐴" },
-          { fr: "la tortue", en: "turtle", emoji: "🐢" }
+          { fr: "le chat", en: "cat", emoji: "🐱" }, { fr: "le chien", en: "dog", emoji: "🐶" },
+          { fr: "le lion", en: "lion", emoji: "🦁" }, { fr: "le lapin", en: "rabbit", emoji: "🐰" },
+          { fr: "l'oiseau", en: "bird", emoji: "🐦" }, { fr: "le poisson", en: "fish", emoji: "🐟" },
+          { fr: "le cheval", en: "horse", emoji: "🐴" }, { fr: "la tortue", en: "turtle", emoji: "🐢" },
+          { fr: "l'ours", en: "bear", emoji: "🐻" }, { fr: "la vache", en: "cow", emoji: "🐄" }
         ]
       },
       {
         id: "food", title: "Food", emoji: "🍕",
         words: [
-          { fr: "la pomme", en: "apple", emoji: "🍎" },
-          { fr: "le pain", en: "bread", emoji: "🍞" },
-          { fr: "le fromage", en: "cheese", emoji: "🧀" },
-          { fr: "le lait", en: "milk", emoji: "🥛" },
-          { fr: "le gâteau", en: "cake", emoji: "🍰" },
-          { fr: "la banane", en: "banana", emoji: "🍌" },
-          { fr: "l'eau", en: "water", emoji: "💧" },
-          { fr: "la pizza", en: "pizza", emoji: "🍕" }
+          { fr: "la pomme", en: "apple", emoji: "🍎" }, { fr: "le pain", en: "bread", emoji: "🍞" },
+          { fr: "le fromage", en: "cheese", emoji: "🧀" }, { fr: "le lait", en: "milk", emoji: "🥛" },
+          { fr: "le gâteau", en: "cake", emoji: "🍰" }, { fr: "la banane", en: "banana", emoji: "🍌" },
+          { fr: "l'eau", en: "water", emoji: "💧" }, { fr: "la pizza", en: "pizza", emoji: "🍕" },
+          { fr: "le chocolat", en: "chocolate", emoji: "🍫" }, { fr: "l'œuf", en: "egg", emoji: "🥚" }
         ]
       },
       {
         id: "weather", title: "Weather", emoji: "☀️",
         words: [
-          { fr: "le soleil", en: "sun", emoji: "☀️" },
-          { fr: "la pluie", en: "rain", emoji: "🌧️" },
-          { fr: "la neige", en: "snow", emoji: "❄️" },
-          { fr: "le nuage", en: "cloud", emoji: "☁️" },
-          { fr: "le vent", en: "wind", emoji: "💨" },
-          { fr: "l'arc-en-ciel", en: "rainbow", emoji: "🌈" }
+          { fr: "le soleil", en: "sun", emoji: "☀️" }, { fr: "la pluie", en: "rain", emoji: "🌧️" },
+          { fr: "la neige", en: "snow", emoji: "❄️" }, { fr: "le nuage", en: "cloud", emoji: "☁️" },
+          { fr: "le vent", en: "wind", emoji: "💨" }, { fr: "l'arc-en-ciel", en: "rainbow", emoji: "🌈" },
+          { fr: "l'orage", en: "storm", emoji: "⛈️" }, { fr: "il fait chaud", en: "it's hot", emoji: "🥵" }
         ]
       },
       {
         id: "body", title: "Body", emoji: "🧠",
         words: [
-          { fr: "la tête", en: "head", emoji: "🗣️" },
-          { fr: "la main", en: "hand", emoji: "✋" },
-          { fr: "le pied", en: "foot", emoji: "🦶" },
-          { fr: "les yeux", en: "eyes", emoji: "👀" },
-          { fr: "le nez", en: "nose", emoji: "👃" },
-          { fr: "la bouche", en: "mouth", emoji: "👄" }
+          { fr: "la tête", en: "head", emoji: "🗣️" }, { fr: "la main", en: "hand", emoji: "✋" },
+          { fr: "le pied", en: "foot", emoji: "🦶" }, { fr: "les yeux", en: "eyes", emoji: "👀" },
+          { fr: "le nez", en: "nose", emoji: "👃" }, { fr: "la bouche", en: "mouth", emoji: "👄" },
+          { fr: "les oreilles", en: "ears", emoji: "👂" }, { fr: "le bras", en: "arm", emoji: "💪" }
         ]
       },
       {
         id: "clothes", title: "Clothes", emoji: "👕",
         words: [
-          { fr: "le pantalon", en: "trousers", emoji: "👖" },
-          { fr: "le t-shirt", en: "t-shirt", emoji: "👕" },
-          { fr: "le chapeau", en: "hat", emoji: "🧢" },
-          { fr: "les chaussures", en: "shoes", emoji: "👟" },
-          { fr: "le manteau", en: "coat", emoji: "🧥" },
-          { fr: "les chaussettes", en: "socks", emoji: "🧦" }
+          { fr: "le pantalon", en: "trousers", emoji: "👖" }, { fr: "le t-shirt", en: "t-shirt", emoji: "👕" },
+          { fr: "le chapeau", en: "hat", emoji: "🧢" }, { fr: "les chaussures", en: "shoes", emoji: "👟" },
+          { fr: "le manteau", en: "coat", emoji: "🧥" }, { fr: "les chaussettes", en: "socks", emoji: "🧦" },
+          { fr: "la robe", en: "dress", emoji: "👗" }, { fr: "les gants", en: "gloves", emoji: "🧤" }
         ]
       },
       {
         id: "vehicles", title: "Vehicles", emoji: "🚗",
         words: [
-          { fr: "la voiture", en: "car", emoji: "🚗" },
-          { fr: "le train", en: "train", emoji: "🚆" },
-          { fr: "le vélo", en: "bicycle", emoji: "🚲" },
-          { fr: "l'avion", en: "plane", emoji: "✈️" },
-          { fr: "le bus", en: "bus", emoji: "🚌" },
-          { fr: "le bateau", en: "boat", emoji: "⛵" }
+          { fr: "la voiture", en: "car", emoji: "🚗" }, { fr: "le train", en: "train", emoji: "🚆" },
+          { fr: "le vélo", en: "bicycle", emoji: "🚲" }, { fr: "l'avion", en: "plane", emoji: "✈️" },
+          { fr: "le bus", en: "bus", emoji: "🚌" }, { fr: "le bateau", en: "boat", emoji: "⛵" },
+          { fr: "la moto", en: "motorbike", emoji: "🏍️" }, { fr: "le camion", en: "lorry", emoji: "🚚" }
         ]
       },
       {
         id: "phrases", title: "Phrases", emoji: "💬",
         words: [
-          { fr: "j'aime ça", en: "I like that", emoji: "😍" },
-          { fr: "comment ça va", en: "how are you", emoji: "🤝" },
-          { fr: "j'ai faim", en: "I am hungry", emoji: "😋" },
-          { fr: "allons-y", en: "let's go", emoji: "🚀" },
-          { fr: "bravo", en: "well done", emoji: "🎉" },
-          { fr: "à bientôt", en: "see you soon", emoji: "👋" }
+          { fr: "j'aime ça", en: "I like that", emoji: "😍" }, { fr: "comment ça va", en: "how are you", emoji: "🤝" },
+          { fr: "j'ai faim", en: "I am hungry", emoji: "😋" }, { fr: "allons-y", en: "let's go", emoji: "🚀" },
+          { fr: "bravo", en: "well done", emoji: "🎉" }, { fr: "à bientôt", en: "see you soon", emoji: "👋" },
+          { fr: "j'ai soif", en: "I am thirsty", emoji: "🥤" }, { fr: "je ne sais pas", en: "I don't know", emoji: "🤷" }
         ]
       }
     ];
 
     const SENTENCES = [
-      { en: "I like the cat", fr: ["J'aime", "le", "chat"], extra: ["rouge", "train"] },
-      { en: "It is a red apple", fr: ["C'est", "une", "pomme", "rouge"], extra: ["bleu", "chien"] },
-      { en: "The dog is white", fr: ["Le", "chien", "est", "blanc"], extra: ["pomme", "non"] },
-      { en: "I like pizza", fr: ["J'aime", "la", "pizza"], extra: ["le", "bus"] },
-      { en: "Good night, thank you", fr: ["Bonne", "nuit,", "merci"], extra: ["bonjour", "chat"] }
+      { en: "I like the cat", fr: ["J'aime", "le", "chat"], extra: ["chien", "rouge", "train"] },
+      { en: "It is a red apple", fr: ["C'est", "une", "pomme", "rouge"], extra: ["bleu", "chien", "pain"] },
+      { en: "The dog is white", fr: ["Le", "chien", "est", "blanc"], extra: ["noir", "pomme", "non"] },
+      { en: "I like pizza", fr: ["J'aime", "la", "pizza"], extra: ["le", "bus", "lait"] },
+      { en: "Good night, thank you", fr: ["Bonne", "nuit,", "merci"], extra: ["bonjour", "chat", "oui"] },
+      { en: "I am hungry", fr: ["J'ai", "très", "faim"], extra: ["soif", "bleu", "non"] },
+      { en: "The blue car", fr: ["La", "voiture", "bleue"], extra: ["rouge", "train", "chien"] },
+      { en: "Two apples and milk", fr: ["Deux", "pommes", "et", "du", "lait"], extra: ["trois", "pain", "chat"] },
+      { en: "Let's go!", fr: ["Allons-y", "ensemble"], extra: ["bonjour", "non", "vert"] },
+      { en: "The cat has five fish", fr: ["Le", "chat", "a", "cinq", "poissons"], extra: ["deux", "oiseaux", "bleu"] },
+      { en: "I want a green hat", fr: ["Je", "veux", "un", "chapeau", "vert"], extra: ["rouge", "bus", "lait"] },
+      { en: "It is raining today", fr: ["Il", "pleut", "aujourd'hui"], extra: ["soleil", "neige", "merci"] },
+      { en: "Where is the train?", fr: ["Où", "est", "le", "train", "?"], extra: ["voiture", "chat", "oui"] },
+      { en: "Well done, bravo!", fr: ["Bien", "joué,", "bravo", "!"], extra: ["non", "rouge", "faim"] },
+      { en: "See you soon!", fr: ["À", "bientôt", "!"], extra: ["bonjour", "pain", "cinq"] }
     ];
 
     const SHOP_ITEMS = [
@@ -715,111 +420,76 @@
       { id: "st_master", icon: "🏆", name: "Champion", rule: "Complete 3 topics" }
     ];
 
-    // --- STORAGE & STATE ---
     const STORE_KEY = "french_quest_v3";
+    const localAudioMap = new Map();
+
     function defaultProfile(name) {
-      return {
-        name,
-        xp: 0,
-        coins: 20,
-        streak: 1,
-        lastPlay: new Date().toISOString().slice(0, 10),
-        stars: {},
-        srs: {},        // key: topic|fr -> { interval: days, due: ms }
-        owned: [],
-        equipped: { base: "🦊", hat: "", glasses: "" },
-        stickers: [],
-        roundsDone: 0
-      };
+      return { name, xp: 0, coins: 20, streak: 1, lastPlay: new Date().toISOString().slice(0, 10), stars: {}, srs: {}, owned: [], equipped: { base: "🦊", hat: "", glasses: "" }, stickers: [], roundsDone: 0 };
     }
 
     let state = loadState();
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
+      try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
       return { active: "Explorer 1", profiles: { "Explorer 1": defaultProfile("Explorer 1") }, customWords: [] };
     }
-    function saveState() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      renderHeader();
-    }
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); renderHeader(); }
     function curProfile() {
-      if (!state.profiles[state.active]) {
-        const first = Object.keys(state.profiles)[0] || "Explorer 1";
-        state.active = first;
-      }
+      if (!state.profiles[state.active]) state.active = Object.keys(state.profiles)[0] || "Explorer 1";
       return state.profiles[state.active];
     }
 
-    // --- SOUND FX (Web Audio API) ---
     let audioCtx = null;
     function beep(freq, dur, type = "sine", vol = 0.12) {
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.value = freq;
-        g.gain.value = vol;
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start();
-        o.stop(audioCtx.currentTime + dur);
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq; g.gain.value = vol;
+        o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
     function sfxGood() { beep(523, 0.1); setTimeout(() => beep(659, 0.12), 90); setTimeout(() => beep(784, 0.18), 180); }
     function sfxBad() { beep(220, 0.16, "sawtooth", 0.08); setTimeout(() => beep(180, 0.22, "sawtooth", 0.08), 120); }
     function sfxPop() { beep(440, 0.05, "triangle", 0.08); }
 
-    // --- HYBRID AUDIO (MP3 first, TTS fallback) ---
     function slugify(str) {
-      return str.toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function loadLocalAudio(fileList) {
+      localAudioMap.clear();
+      for (const f of fileList) {
+        if (!f.name.toLowerCase().endsWith(".mp3")) continue;
+        const base = f.name.replace(/\.mp3$/i, "").toLowerCase();
+        localAudioMap.set(base, URL.createObjectURL(f));
+      }
+      document.getElementById("local-audio-status").textContent = `Loaded ${localAudioMap.size} local MP3(s) for this session.`;
     }
 
     function speakFrench(text, topicId = "phrases", slow = false) {
       sfxPop();
-      const url = `./audio/${topicId}/${slugify(text)}.mp3`;
+      const slug = slugify(text);
+      const localUrl = localAudioMap.get(slug);
+      const url = localUrl || `./audio/${topicId}/${slug}.mp3`;
       const audio = new Audio(url);
       audio.playbackRate = slow ? 0.65 : 1.0;
       audio.play().catch(() => {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = "fr-FR";
-        u.rate = slow ? 0.6 : 0.92;
+        u.lang = "fr-FR"; u.rate = slow ? 0.6 : 0.92;
         window.speechSynthesis.speak(u);
       });
     }
 
-    // --- CONFETTI ---
     function fireConfetti() {
-      const c = document.getElementById("confetti");
-      const ctx = c.getContext("2d");
+      const c = document.getElementById("confetti"), ctx = c.getContext("2d");
       c.width = window.innerWidth; c.height = window.innerHeight;
-      const parts = Array.from({ length: 70 }, () => ({
-        x: Math.random() * c.width, y: -20 - Math.random() * 100,
-        vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4,
-        size: 6 + Math.random() * 6,
-        color: ["#0284C7", "#16A34A", "#F59E0B", "#EF4444", "#8B5CF6"][Math.floor(Math.random() * 5)]
-      }));
+      const parts = Array.from({ length: 70 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * 100, vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4, size: 6 + Math.random() * 6, color: ["#0284C7", "#16A34A", "#F59E0B", "#EF4444", "#8B5CF6"][Math.floor(Math.random() * 5)] }));
       let t = 0;
-      function frame() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        parts.forEach(p => {
-          p.x += p.vx; p.y += p.vy;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
-        });
-        if (++t < 110) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, c.width, c.height);
-      }
+      function frame() { ctx.clearRect(0, 0, c.width, c.height); parts.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); }); if (++t < 110) requestAnimationFrame(frame); else ctx.clearRect(0, 0, c.width, c.height); }
       frame();
     }
 
-    // --- UI RENDERING ---
     function renderHeader() {
       const p = curProfile();
       document.getElementById("stat-streak").textContent = p.streak;
@@ -828,14 +498,9 @@
       document.getElementById("av-base").textContent = p.equipped.base || "🦊";
       document.getElementById("av-hat").textContent = p.equipped.hat || "";
       document.getElementById("av-glasses").textContent = p.equipped.glasses || "";
-
-      const sel = document.getElementById("profile-select");
-      sel.innerHTML = Object.keys(state.profiles)
-        .map(n => `<option value="${n}" ${n === state.active ? "selected" : ""}>${n}</option>`).join("");
-
+      document.getElementById("profile-select").innerHTML = Object.keys(state.profiles).map(n => `<option value="${n}" ${n === state.active ? "selected" : ""}>${n}</option>`).join("");
       const now = Date.now();
-      const due = Object.values(p.srs).filter(x => x.due <= now).length;
-      document.getElementById("due-count").textContent = due;
+      document.getElementById("due-count").textContent = Object.values(p.srs).filter(x => x.due <= now).length;
     }
 
     function showTab(tab) {
@@ -843,209 +508,109 @@
       document.getElementById("tab-" + tab).classList.remove("hidden");
       document.getElementById("hero-card").classList.toggle("hidden", tab === "game");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      const nav = document.getElementById("nav-" + tab);
-      if (nav) nav.classList.add("active");
+      const nav = document.getElementById("nav-" + tab); if (nav) nav.classList.add("active");
       if (tab === "map") renderMap();
       if (tab === "shop") renderShop();
     }
 
     function allTopics() {
       const list = [...TOPICS];
-      if (state.customWords && state.customWords.length) {
-        list.push({ id: "custom", title: "My Words", emoji: "🌟", words: state.customWords });
-      }
+      if (state.customWords && state.customWords.length) list.push({ id: "custom", title: "My Words", emoji: "🌟", words: state.customWords });
       return list;
     }
 
     function renderMap() {
       const p = curProfile();
-      const grid = document.getElementById("quest-grid");
-      const topics = allTopics();
-      grid.innerHTML = topics.map((t, idx) => {
+      document.getElementById("quest-grid").innerHTML = allTopics().map(t => {
         const stars = p.stars[t.id] || 0;
-        const starStr = "★".repeat(stars) + "☆".repeat(3 - stars);
-        return `
-          <div class="topic-card ${stars > 0 ? "completed" : ""}" onclick="startTopic('${t.id}')">
-            <div class="topic-emoji">${t.emoji}</div>
-            <div class="topic-title">${t.title}</div>
-            <div class="topic-stars">${starStr}</div>
-          </div>
-        `;
+        return `<div class="topic-card ${stars > 0 ? "completed" : ""}" onclick="startTopic('${t.id}')"><div class="topic-emoji">${t.emoji}</div><div class="topic-title">${t.title}</div><div class="topic-stars">${"★".repeat(stars) + "☆".repeat(3 - stars)}</div></div>`;
       }).join("");
     }
 
     function renderShop() {
       const p = curProfile();
       document.getElementById("shop-grid").innerHTML = SHOP_ITEMS.map(item => {
-        const owned = p.owned.includes(item.id);
-        const eq = p.equipped[item.type] === item.icon;
-        return `
-          <div class="shop-item ${owned ? "owned" : ""}">
-            <div class="big">${item.icon}</div>
-            <div style="font-weight:800;font-size:0.85rem;">${item.name}</div>
-            <button class="btn ${eq ? "btn-green" : "btn-primary"} btn-sm" style="margin-top:6px;width:100%;"
-              onclick="buyOrEquip('${item.id}')">
-              ${eq ? "Equipped" : owned ? "Wear" : "🪙 " + item.cost}
-            </button>
-          </div>
-        `;
+        const owned = p.owned.includes(item.id), eq = p.equipped[item.type] === item.icon;
+        return `<div class="shop-item ${owned ? "owned" : ""}"><div class="big">${item.icon}</div><div style="font-weight:800;font-size:0.85rem;">${item.name}</div><button class="btn ${eq ? "btn-green" : "btn-primary"} btn-sm" style="margin-top:6px;width:100%;" onclick="buyOrEquip('${item.id}')">${eq ? "Equipped" : owned ? "Wear" : "🪙 " + item.cost}</button></div>`;
       }).join("");
-
       document.getElementById("sticker-grid").innerHTML = STICKERS.map(st => {
         const has = p.stickers.includes(st.id);
-        return `
-          <div class="shop-item ${has ? "owned" : ""}" style="${has ? "" : "opacity:0.45;filter:grayscale(1);"}">
-            <div class="big">${st.icon}</div>
-            <div style="font-weight:800;font-size:0.85rem;">${st.name}</div>
-            <div class="muted" style="font-size:0.72rem;">${has ? "Unlocked!" : st.rule}</div>
-          </div>
-        `;
+        return `<div class="shop-item ${has ? "owned" : ""}" style="${has ? "" : "opacity:0.45;filter:grayscale(1);"}" ><div class="big">${st.icon}</div><div style="font-weight:800;font-size:0.85rem;">${st.name}</div><div class="muted" style="font-size:0.72rem;">${has ? "Unlocked!" : st.rule}</div></div>`;
       }).join("");
     }
 
     function buyOrEquip(id) {
-      const p = curProfile();
-      const item = SHOP_ITEMS.find(x => x.id === id);
+      const p = curProfile(), item = SHOP_ITEMS.find(x => x.id === id);
       if (!item) return;
-      if (!p.owned.includes(id)) {
-        if (p.coins < item.cost) { sfxBad(); return alert("Need more coins!"); }
-        p.coins -= item.cost;
-        p.owned.push(id);
-        sfxGood();
-      } else sfxPop();
-      p.equipped[item.type] = item.icon;
-      saveState();
-      renderShop();
+      if (!p.owned.includes(id)) { if (p.coins < item.cost) { sfxBad(); return alert("Need more coins!"); } p.coins -= item.cost; p.owned.push(id); sfxGood(); } else sfxPop();
+      p.equipped[item.type] = item.icon; saveState(); renderShop();
     }
 
-    function switchProfile(name) {
-      state.active = name;
-      saveState();
-      renderMap();
-    }
+    function switchProfile(name) { state.active = name; saveState(); renderMap(); }
 
-    // --- GAME ENGINE ---
     let session = null;
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
+    function getSameCategoryDistractors(topicId, targetFr, count = 3) {
+      const topics = allTopics();
+      const topic = topics.find(t => t.id === topicId);
+      const samePool = (topic ? topic.words : []).filter(w => w.fr !== targetFr);
+      const chosen = shuffle(samePool).slice(0, count);
+      if (chosen.length < count) {
+        const fallback = shuffle(topics.flatMap(t => t.words).filter(w => w.fr !== targetFr && !chosen.some(c => c.fr === w.fr)));
+        chosen.push(...fallback.slice(0, count - chosen.length));
+      }
+      return chosen;
     }
 
     function startTopic(topicId) {
       const t = allTopics().find(x => x.id === topicId);
       if (!t || !t.words.length) return;
       const pool = shuffle(t.words).slice(0, Math.min(6, t.words.length));
-      session = {
-        mode: "topic",
-        topicId: t.id,
-        title: t.title,
-        questions: pool.map((w, i) => ({
-          word: w,
-          topicId: t.id,
-          type: i % 3 === 0 ? "listen" : (i % 3 === 1 ? "match" : "build")
-        })),
-        idx: 0,
-        score: 0
-      };
-      showTab("game");
-      renderQuestion();
+      session = { mode: "topic", topicId: t.id, title: t.title, questions: pool.map((w, i) => ({ word: w, topicId: t.id, type: i % 3 === 0 ? "listen" : (i % 3 === 1 ? "match" : "build") })), idx: 0, score: 0 };
+      showTab("game"); renderQuestion();
     }
 
     function startDailyReview() {
-      const p = curProfile();
-      const now = Date.now();
-      const flat = [];
+      const p = curProfile(), now = Date.now(), flat = [];
       allTopics().forEach(t => t.words.forEach(w => flat.push({ w, topicId: t.id, key: t.id + "|" + w.fr })));
       let due = flat.filter(x => p.srs[x.key] && p.srs[x.key].due <= now);
-      if (due.length < 5) due = shuffle(flat).slice(0, 6);
-      else due = shuffle(due).slice(0, 6);
-      session = {
-        mode: "review",
-        topicId: "review",
-        title: "Daily Review",
-        questions: due.map(x => ({ word: x.w, topicId: x.topicId, type: Math.random() < 0.5 ? "listen" : "match" })),
-        idx: 0,
-        score: 0
-      };
-      showTab("game");
-      renderQuestion();
+      due = shuffle(due.length >= 5 ? due : flat).slice(0, 6);
+      session = { mode: "review", topicId: "review", title: "Daily Review", questions: due.map(x => ({ word: x.w, topicId: x.topicId, type: Math.random() < 0.5 ? "listen" : "match" })), idx: 0, score: 0 };
+      showTab("game"); renderQuestion();
     }
 
     function startSentenceMode() {
-      session = {
-        mode: "sentence",
-        topicId: "phrases",
-        title: "Sentence Builder",
-        questions: shuffle(SENTENCES).slice(0, 4).map(s => ({ sentence: s, type: "sentence" })),
-        idx: 0,
-        score: 0
-      };
-      showTab("game");
-      renderQuestion();
+      session = { mode: "sentence", topicId: "phrases", title: "Sentence Builder", questions: shuffle(SENTENCES).slice(0, 5).map(s => ({ sentence: s, type: "sentence" })), idx: 0, score: 0 };
+      showTab("game"); renderQuestion();
     }
 
     function exitGame() { session = null; showTab("map"); }
 
     function updateSRS(topicId, wordFr, correct) {
-      const p = curProfile();
-      const key = topicId + "|" + wordFr;
-      const cur = p.srs[key] || { interval: 0, due: 0 };
+      const p = curProfile(), key = topicId + "|" + wordFr, cur = p.srs[key] || { interval: 0, due: 0 };
       const nextDays = correct ? (cur.interval === 0 ? 1 : cur.interval === 1 ? 3 : 7) : 0.05;
       p.srs[key] = { interval: nextDays, due: Date.now() + nextDays * 86400000 };
     }
 
     function renderQuestion() {
-      const q = session.questions[session.idx];
-      const total = session.questions.length;
+      const q = session.questions[session.idx], total = session.questions.length;
       document.getElementById("game-progress").style.width = `${(session.idx / total) * 100}%`;
       document.getElementById("game-counter").textContent = `${session.idx + 1}/${total}`;
       const card = document.getElementById("game-card");
 
       if (q.type === "sentence") {
-        const s = q.sentence;
-        const tiles = shuffle([...s.fr, ...s.extra]);
-        card.innerHTML = `
-          <div style="text-align:center;">
-            <div class="muted">Build this sentence in French:</div>
-            <h2 style="margin:6px 0 12px;">"${s.en}"</h2>
-            <div class="tile-bank" id="answer-bank"></div>
-            <div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">
-              ${tiles.map((t, i) => `<button class="tile" onclick="pickTile(this)">${t}</button>`).join("")}
-            </div>
-            <div class="audio-row">
-              <button class="btn btn-ghost btn-sm" onclick="speakFrench('${s.fr.join(" ").replace(/'/g, "\\'")}', 'phrases', false)">🔊 Hear It</button>
-              <button class="btn btn-primary btn-sm" onclick="checkSentence()">Check</button>
-            </div>
-            <div id="fb"></div>
-          </div>
-        `;
+        const s = q.sentence, tiles = shuffle([...s.fr, ...s.extra]);
+        card.innerHTML = `<div style="text-align:center;"><div class="muted">Build this sentence in French:</div><h2 style="margin:6px 0 12px;">"${s.en}"</h2><div class="tile-bank" id="answer-bank"></div><div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${tiles.map(t => `<button class="tile" onclick="pickTile(this)">${t}</button>`).join("")}</div><div class="audio-row"><button class="btn btn-ghost btn-sm" onclick="speakFrench('${s.fr.join(" ").replace(/'/g, "\\'")}', 'phrases', false)">🔊 Hear It</button><button class="btn btn-primary btn-sm" onclick="checkSentence()">Check</button></div><div id="fb"></div></div>`;
         return;
       }
 
       const w = q.word;
-      const allW = allTopics().flatMap(t => t.words).filter(x => x.fr !== w.fr);
-      const distractors = shuffle(allW).slice(0, 3);
-      const opts = shuffle([w, ...distractors]);
+      const opts = shuffle([w, ...getSameCategoryDistractors(q.topicId, w.fr, 3)]);
 
       if (q.type === "build") {
         const chars = shuffle(w.fr.replace(/\s+/g, "").split(""));
-        card.innerHTML = `
-          <div style="text-align:center;">
-            <div class="muted">Spell the French word for:</div>
-            <div style="font-size:3rem;margin:6px 0;">${w.emoji}</div>
-            <h2 style="margin:0 0 8px;">${w.en}</h2>
-            <div class="audio-row">
-              <button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button>
-              <button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button>
-            </div>
-            <div class="tile-bank" id="answer-bank"></div>
-            <div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">
-              ${chars.map(ch => `<button class="tile" onclick="pickTile(this)">${ch}</button>`).join("")}
-            </div>
-            <button class="btn btn-green btn-sm" onclick="checkSpell('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')">Check Spelling</button>
-            <div id="fb"></div>
-          </div>
-        `;
+        card.innerHTML = `<div style="text-align:center;"><div class="muted">Spell the French word for:</div><div style="font-size:3rem;margin:6px 0;">${w.emoji}</div><h2 style="margin:0 0 8px;">${w.en}</h2><div class="audio-row"><button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button><button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button></div><div class="tile-bank" id="answer-bank"></div><div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${chars.map(ch => `<button class="tile" onclick="pickTile(this)">${ch}</button>`).join("")}</div><button class="btn btn-green btn-sm" onclick="checkSpell('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')">Check Spelling</button><div id="fb"></div></div>`;
         speakFrench(w.fr, q.topicId, false);
         return;
       }
@@ -1053,7 +618,7 @@
       const isListen = q.type === "listen";
       card.innerHTML = `
         <div style="text-align:center;">
-          <div class="muted">${isListen ? "Listen and tap the right picture:" : "What is the French for:"}</div>
+          <div class="muted">${isListen ? "Listen and pick the matching meaning:" : "Pick the French word for:"}</div>
           ${isListen ? "" : `<div style="font-size:3rem;margin:6px 0;">${w.emoji}</div><h2 style="margin:0;">${w.en}</h2>`}
           <div class="audio-row">
             <button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button>
@@ -1062,12 +627,7 @@
           </div>
           <div id="mic-msg" class="muted" style="min-height:18px;"></div>
           <div class="options-grid">
-            ${opts.map(o => `
-              <button class="opt-btn" onclick="checkOption(this, ${o.fr === w.fr}, '${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')">
-                <span style="font-size:1.8rem;">${o.emoji}</span>
-                <span>${isListen ? o.en : o.fr}</span>
-              </button>
-            `).join("")}
+            ${opts.map(o => `<button class="opt-btn" onclick="checkOption(this, ${o.fr === w.fr}, '${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')"><span>${isListen ? o.en : o.fr}</span></button>`).join("")}
           </div>
           <div id="fb"></div>
         </div>
@@ -1075,222 +635,46 @@
       if (isListen) speakFrench(w.fr, q.topicId, false);
     }
 
-    function pickTile(btn) {
-      sfxPop();
-      const target = btn.parentElement.id === "source-bank" ? "answer-bank" : "source-bank";
-      document.getElementById(target).appendChild(btn);
-    }
-
-    function checkOption(btn, ok, fr, topicId) {
-      document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
-      if (ok) { btn.classList.add("correct"); session.score++; sfxGood(); }
-      else { btn.classList.add("wrong"); sfxBad(); }
-      updateSRS(topicId, fr, ok);
-      showFeedback(ok, fr);
-    }
-
-    function checkSpell(targetFr, topicId) {
-      const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join("").toLowerCase();
-      const expected = targetFr.replace(/\s+/g, "").toLowerCase();
-      const ok = built === expected;
-      if (ok) { session.score++; sfxGood(); } else sfxBad();
-      updateSRS(topicId, targetFr, ok);
-      showFeedback(ok, targetFr);
-    }
-
-    function checkSentence() {
-      const s = session.questions[session.idx].sentence;
-      const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join(" ");
-      const expected = s.fr.join(" ");
-      const ok = built === expected;
-      if (ok) { session.score++; sfxGood(); } else sfxBad();
-      showFeedback(ok, expected);
-    }
-
-    function showFeedback(ok, answer) {
-      document.getElementById("fb").innerHTML = `
-        <div class="feedback-bar ${ok ? "ok" : "no"}">
-          <span>${ok ? "✅ Bravo! " : "❌ Almost! Answer: "}${ok ? "" : answer}</span>
-          <button class="btn ${ok ? "btn-green" : "btn-amber"} btn-sm" onclick="nextQuestion()">Next →</button>
-        </div>
-      `;
-    }
-
-    function nextQuestion() {
-      session.idx++;
-      if (session.idx >= session.questions.length) finishSession();
-      else renderQuestion();
-    }
+    function pickTile(btn) { sfxPop(); document.getElementById(btn.parentElement.id === "source-bank" ? "answer-bank" : "source-bank").appendChild(btn); }
+    function checkOption(btn, ok, fr, topicId) { document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true); btn.classList.add(ok ? "correct" : "wrong"); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, fr, ok); showFeedback(ok, fr); }
+    function checkSpell(targetFr, topicId) { const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join("").toLowerCase(); const ok = built === targetFr.replace(/\s+/g, "").toLowerCase(); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, targetFr, ok); showFeedback(ok, targetFr); }
+    function checkSentence() { const s = session.questions[session.idx].sentence; const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join(" "); const ok = built === s.fr.join(" "); if (ok) { session.score++; sfxGood(); } else sfxBad(); showFeedback(ok, s.fr.join(" ")); }
+    function showFeedback(ok, answer) { document.getElementById("fb").innerHTML = `<div class="feedback-bar ${ok ? "ok" : "no"}"><span>${ok ? "✅ Bravo!" : "❌ Almost! Answer: " + answer}</span><button class="btn ${ok ? "btn-green" : "btn-amber"} btn-sm" onclick="nextQuestion()">Next →</button></div>`; }
+    function nextQuestion() { session.idx++; if (session.idx >= session.questions.length) finishSession(); else renderQuestion(); }
 
     function finishSession() {
-      const p = curProfile();
-      const pct = session.score / session.questions.length;
-      const xpEarned = session.score * 10 + 10;
-      const coinsEarned = Math.max(5, session.score * 4);
-      p.xp += xpEarned;
-      p.coins += coinsEarned;
-      p.roundsDone = (p.roundsDone || 0) + 1;
-
-      const today = new Date().toISOString().slice(0, 10);
-      if (p.lastPlay !== today) { p.streak += 1; p.lastPlay = today; }
-
-      if (session.mode === "topic") {
-        const stars = pct === 1 ? 3 : pct >= 0.65 ? 2 : 1;
-        p.stars[session.topicId] = Math.max(p.stars[session.topicId] || 0, stars);
-      }
-
-      // Check stickers
+      const p = curProfile(), pct = session.score / session.questions.length, xpEarned = session.score * 10 + 10, coinsEarned = Math.max(5, session.score * 4);
+      p.xp += xpEarned; p.coins += coinsEarned; p.roundsDone = (p.roundsDone || 0) + 1;
+      const today = new Date().toISOString().slice(0, 10); if (p.lastPlay !== today) { p.streak += 1; p.lastPlay = today; }
+      if (session.mode === "topic") p.stars[session.topicId] = Math.max(p.stars[session.topicId] || 0, pct === 1 ? 3 : pct >= 0.65 ? 2 : 1);
       if (!p.stickers.includes("st_first") && p.roundsDone >= 1) p.stickers.push("st_first");
       if (!p.stickers.includes("st_streak") && p.streak >= 3) p.stickers.push("st_streak");
       if (!p.stickers.includes("st_xp100") && p.xp >= 100) p.stickers.push("st_xp100");
       if (!p.stickers.includes("st_master") && Object.keys(p.stars).length >= 3) p.stickers.push("st_master");
-
-      saveState();
-      sfxGood();
-      fireConfetti();
-
+      saveState(); sfxGood(); fireConfetti();
       document.getElementById("game-progress").style.width = "100%";
-      document.getElementById("game-card").innerHTML = `
-        <div style="text-align:center;padding:18px 0;">
-          <div style="font-size:3.5rem;">🎉</div>
-          <h2 style="margin:6px 0;">Magnifique!</h2>
-          <p class="muted">You got ${session.score} / ${session.questions.length} right!</p>
-          <div class="row" style="justify-content:center;margin:14px 0;">
-            <span class="pill xp">⭐ +${xpEarned} XP</span>
-            <span class="pill coins">🪙 +${coinsEarned} Coins</span>
-          </div>
-          <button class="btn btn-primary" onclick="exitGame()">Back to Quest Map</button>
-        </div>
-      `;
+      document.getElementById("game-card").innerHTML = `<div style="text-align:center;padding:18px 0;"><div style="font-size:3.5rem;">🎉</div><h2 style="margin:6px 0;">Magnifique!</h2><p class="muted">You got ${session.score} / ${session.questions.length} right!</p><div class="row" style="justify-content:center;margin:14px 0;"><span class="pill xp">⭐ +${xpEarned} XP</span><span class="pill coins">🪙 +${coinsEarned} Coins</span></div><button class="btn btn-primary" onclick="exitGame()">Back to Quest Map</button></div>`;
     }
 
-    // --- GENTLE SPEAKING PRACTICE (Web Speech Recognition) ---
     function trySpeakPractice(targetFr) {
-      const msg = document.getElementById("mic-msg");
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { msg.textContent = "Mic practice isn't supported on this browser — great job trying out loud!"; return; }
-      try {
-        const rec = new SR();
-        rec.lang = "fr-FR";
-        rec.interimResults = false;
-        msg.textContent = "🎙️ Listening...";
-        rec.onresult = (e) => {
-          const heard = e.results[0][0].transcript;
-          msg.textContent = `Heard "${heard}" — nice try! 🌟`;
-          sfxGood();
-        };
-        rec.onerror = () => { msg.textContent = "No worries! Say it out loud and keep going 😊"; };
-        rec.start();
-      } catch (e) {
-        msg.textContent = "Say it out loud! 🌟";
-      }
+      const msg = document.getElementById("mic-msg"), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { msg.textContent = "Mic practice isn't supported here — great job trying out loud!"; return; }
+      try { const rec = new SR(); rec.lang = "fr-FR"; rec.interimResults = false; msg.textContent = "🎙️ Listening..."; rec.onresult = (e) => { msg.textContent = `Heard "${e.results[0][0].transcript}" — nice try! 🌟`; sfxGood(); }; rec.onerror = () => { msg.textContent = "Say it out loud and keep going 😊"; }; rec.start(); } catch (e) { msg.textContent = "Say it out loud! 🌟"; }
     }
 
-    // --- PARENT CORNER ---
     let gateExpected = 0;
-    function openParentGate() {
-      const a = 5 + Math.floor(Math.random() * 8);
-      const b = 4 + Math.floor(Math.random() * 7);
-      gateExpected = a + b;
-      document.getElementById("gate-q").textContent = `${a} + ${b} = ?`;
-      document.getElementById("gate-ans").value = "";
-      document.getElementById("gate-err").textContent = "";
-      document.getElementById("parent-gate").classList.remove("hidden");
-      document.getElementById("parent-controls").classList.add("hidden");
-      document.getElementById("parent-modal").classList.add("open");
-    }
+    function openParentGate() { const a = 5 + Math.floor(Math.random() * 8), b = 4 + Math.floor(Math.random() * 7); gateExpected = a + b; document.getElementById("gate-q").textContent = `${a} + ${b} = ?`; document.getElementById("gate-ans").value = ""; document.getElementById("gate-err").textContent = ""; document.getElementById("parent-gate").classList.remove("hidden"); document.getElementById("parent-controls").classList.add("hidden"); document.getElementById("parent-modal").classList.add("open"); }
     function closeParentModal() { document.getElementById("parent-modal").classList.remove("open"); }
-    function checkParentGate() {
-      const val = parseInt(document.getElementById("gate-ans").value, 10);
-      if (val === gateExpected) {
-        document.getElementById("parent-gate").classList.add("hidden");
-        document.getElementById("parent-controls").classList.remove("hidden");
-        renderCustomWords();
-      } else {
-        document.getElementById("gate-err").textContent = "Try again!";
-      }
-    }
+    function checkParentGate() { if (parseInt(document.getElementById("gate-ans").value, 10) === gateExpected) { document.getElementById("parent-gate").classList.add("hidden"); document.getElementById("parent-controls").classList.remove("hidden"); renderCustomWords(); } else document.getElementById("gate-err").textContent = "Try again!"; }
+    function addProfile() { const name = document.getElementById("new-profile-name").value.trim(); if (!name) return; if (!state.profiles[name]) state.profiles[name] = defaultProfile(name); state.active = name; document.getElementById("new-profile-name").value = ""; saveState(); renderMap(); }
+    function addCustomWord() { const fr = document.getElementById("cw-fr").value.trim(), en = document.getElementById("cw-en").value.trim(), emoji = document.getElementById("cw-emoji").value.trim() || "🌟"; if (!fr || !en) return; state.customWords = state.customWords || []; state.customWords.push({ fr, en, emoji }); document.getElementById("cw-fr").value = ""; document.getElementById("cw-en").value = ""; document.getElementById("cw-emoji").value = ""; saveState(); renderCustomWords(); renderMap(); }
+    function renderCustomWords() { const list = state.customWords || []; document.getElementById("cw-list").textContent = list.length ? `Saved: ${list.map(w => `${w.emoji} ${w.fr}`).join(", ")}` : "No custom words yet."; }
+    function exportProgress() { document.getElementById("json-box").value = JSON.stringify(state); }
+    function importProgress() { try { const parsed = JSON.parse(document.getElementById("json-box").value); if (parsed && parsed.profiles) { state = parsed; saveState(); renderMap(); alert("Progress imported!"); } } catch (e) { alert("Invalid JSON."); } }
+    function resetProgress() { if (!confirm(`Reset progress for ${state.active}?`)) return; state.profiles[state.active] = defaultProfile(state.active); saveState(); renderMap(); }
 
-    function addProfile() {
-      const name = document.getElementById("new-profile-name").value.trim();
-      if (!name) return;
-      if (!state.profiles[name]) state.profiles[name] = defaultProfile(name);
-      state.active = name;
-      document.getElementById("new-profile-name").value = "";
-      saveState();
-      renderMap();
-    }
-
-    function addCustomWord() {
-      const fr = document.getElementById("cw-fr").value.trim();
-      const en = document.getElementById("cw-en").value.trim();
-      const emoji = document.getElementById("cw-emoji").value.trim() || "🌟";
-      if (!fr || !en) return;
-      state.customWords = state.customWords || [];
-      state.customWords.push({ fr, en, emoji });
-      document.getElementById("cw-fr").value = "";
-      document.getElementById("cw-en").value = "";
-      document.getElementById("cw-emoji").value = "";
-      saveState();
-      renderCustomWords();
-      renderMap();
-    }
-
-    function renderCustomWords() {
-      const el = document.getElementById("cw-list");
-      const list = state.customWords || [];
-      el.textContent = list.length ? `Saved: ${list.map(w => `${w.emoji} ${w.fr}`).join(", ")}` : "No custom words yet.";
-    }
-
-    async function precacheAudio() {
-      const st = document.getElementById("cache-status");
-      if (!("caches" in window)) { st.textContent = "Cache API unavailable."; return; }
-      st.textContent = "Checking...";
-      const cache = await caches.open("french-quest-v2-cache");
-      let ok = 0;
-      for (const t of allTopics()) {
-        for (const w of t.words) {
-          const url = `./audio/${t.id}/${slugify(w.fr)}.mp3`;
-          try {
-            const res = await fetch(url);
-            if (res.ok) { await cache.put(url, res); ok++; }
-          } catch (e) {}
-        }
-      }
-      st.textContent = ok > 0 ? `Cached ${ok} MP3 clips!` : "No MP3 files found yet (using TTS fallback).";
-    }
-
-    function exportProgress() {
-      document.getElementById("json-box").value = JSON.stringify(state);
-    }
-
-    function importProgress() {
-      try {
-        const parsed = JSON.parse(document.getElementById("json-box").value);
-        if (parsed && parsed.profiles) {
-          state = parsed;
-          saveState();
-          renderMap();
-          alert("Progress imported!");
-        }
-      } catch (e) {
-        alert("Invalid JSON.");
-      }
-    }
-
-    function resetProgress() {
-      if (!confirm(`Reset progress for ${state.active}?`)) return;
-      state.profiles[state.active] = defaultProfile(state.active);
-      saveState();
-      renderMap();
-    }
-
-    // --- INIT & SERVICE WORKER ---
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-    renderHeader();
-    renderMap();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    renderHeader(); renderMap();
   </script>
 </body>
 </html>
