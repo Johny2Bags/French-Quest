@@ -1,4 +1,4 @@
-const CACHE_NAME = 'french-quest-v2-cache';
+const CACHE_NAME = 'french-quest-v5-cache';
 const STATIC_ASSETS = [
   './',
   './index.html',
