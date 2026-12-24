@@ -105,7 +105,6 @@
 
     .review-banner { background: #FFF; border: 2px solid #FDE68A; border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; box-shadow: var(--shadow); }
 
-    /* Climbing Quest Map */
     .map-shell {
       background: linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 55%, #FEF9C3 100%);
       border: 2px solid #CBD5E1;
@@ -123,42 +122,16 @@
     }
     .stage-band:last-child { margin-bottom: 0; }
 
-    .stage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .stage-badge {
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #E2E8F0;
-      color: #0F172A;
-    }
+    .stage-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+    .stage-badge { font-weight: 800; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; background: #E2E8F0; color: #0F172A; }
     .stage-badge.unlocked { background: #DCFCE7; color: #166534; }
     .stage-badge.locked { background: #F1F5F9; color: #64748B; }
 
-    .trail-nodes {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .trail-nodes { display: flex; flex-direction: column; gap: 10px; }
     .trail-node {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #FFF;
-      border: 2px solid #CBD5E1;
-      border-bottom: 5px solid #94A3B8;
-      border-radius: 16px;
-      padding: 12px 14px;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #FFF; border: 2px solid #CBD5E1; border-bottom: 5px solid #94A3B8;
+      border-radius: 16px; padding: 12px 14px; cursor: pointer;
     }
     .trail-node.done { border-color: #86EFAC; border-bottom-color: #16A34A; background: #F0FDF4; }
     .trail-node.locked { opacity: 0.58; cursor: not-allowed; background: #F8FAFC; }
@@ -209,7 +182,7 @@
   <canvas id="confetti"></canvas>
 
   <header>
-    <div class="brand" onclick="showTab('map')">🇫🇷 French Quest</div>
+    <div class="brand" onclick="showTab('map')">French Quest</div>
     <div class="stats">
       <div class="pill streak">🔥 <span id="stat-streak">0</span></div>
       <div class="pill xp">⭐ <span id="stat-xp">0</span></div>
@@ -304,7 +277,7 @@
 
         <hr style="margin:14px 0;border:none;border-top:2px solid #F1F5F9;" />
 
-        <h4 style="margin:8px 0 4px;">➕ Add Custom Word</h4>
+        <h4 style="margin:8px 0 4px;">➕ Custom Words</h4>
         <div class="row">
           <input type="text" id="cw-fr" placeholder="French (e.g. le dragon)" style="flex:1;" />
           <input type="text" id="cw-en" placeholder="English (e.g. dragon)" style="flex:1;" />
@@ -435,6 +408,7 @@
 
     const STORE_KEY = "french_quest_v3";
     const localAudioMap = new Map();
+    let editingCustomIndex = null;
 
     function defaultProfile(name) {
       return { name, xp: 0, coins: 20, streak: 1, lastPlay: new Date().toISOString().slice(0, 10), stars: {}, srs: {}, owned: [], equipped: { base: "🦊", hat: "", glasses: "" }, stickers: [], roundsDone: 0 };
@@ -449,6 +423,14 @@
     function curProfile() {
       if (!state.profiles[state.active]) state.active = Object.keys(state.profiles)[0] || "Explorer 1";
       return state.profiles[state.active];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     let audioCtx = null;
@@ -509,7 +491,7 @@
       document.getElementById("av-base").textContent = p.equipped.base || "🦊";
       document.getElementById("av-hat").textContent = p.equipped.hat || "";
       document.getElementById("av-glasses").textContent = p.equipped.glasses || "";
-      document.getElementById("profile-select").innerHTML = Object.keys(state.profiles).map(n => `<option value="${n}" ${n === state.active ? "selected" : ""}>${n}</option>`).join("");
+      document.getElementById("profile-select").innerHTML = Object.keys(state.profiles).map(n => `<option value="${escapeHtml(n)}" ${n === state.active ? "selected" : ""}>${escapeHtml(n)}</option>`).join("");
       const now = Date.now();
       document.getElementById("due-count").textContent = Object.values(p.srs).filter(x => x.due <= now).length;
     }
@@ -539,11 +521,13 @@
     function renderMap() {
       const p = curProfile();
       const mapEl = document.getElementById("quest-map");
-      // Climb from bottom (Stage 1) to top (Stage 4)
+      const hasCustom = Array.isArray(state.customWords) && state.customWords.length > 0;
       const ordered = [...STAGES].reverse();
       mapEl.innerHTML = ordered.map(stage => {
         const unlocked = isStageUnlocked(stage.id, p);
-        const nodesHtml = stage.topics.map((tid, i) => {
+        const stageTopics = [...stage.topics];
+        if (stage.id === 4 && hasCustom) stageTopics.push("custom");
+        const nodesHtml = stageTopics.map((tid, i) => {
           const t = allTopics().find(x => x.id === tid);
           if (!t) return "";
           const stars = p.stars[tid] || 0;
@@ -552,8 +536,8 @@
             <div class="trail-node ${offset} ${stars > 0 ? "done" : ""} ${unlocked ? "" : "locked"}"
                  onclick="${unlocked ? `startTopic('${tid}', ${stage.id})` : ""}">
               <div>
-                <div style="font-weight:800;">${unlocked ? "" : "🔒 "}${t.title}</div>
-                <div class="muted" style="font-size:0.78rem;">${stage.desc}</div>
+                <div style="font-weight:800;">${unlocked ? "" : "🔒 "}${escapeHtml(t.title)}</div>
+                <div class="muted" style="font-size:0.78rem;">${tid === "custom" ? "Your saved words" : escapeHtml(stage.desc)}</div>
               </div>
               <div style="color:var(--amber);font-weight:800;">${"★".repeat(stars) + "☆".repeat(3 - stars)}</div>
             </div>
@@ -653,7 +637,7 @@
 
       if (q.type === "sentence") {
         const s = q.sentence, tiles = shuffle([...s.fr, ...s.extra]);
-        card.innerHTML = `<div style="text-align:center;"><div class="muted">Build this sentence in French:</div><h2 style="margin:6px 0 12px;">"${s.en}"</h2><div class="tile-bank" id="answer-bank"></div><div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${tiles.map(t => `<button class="tile" onclick="pickTile(this)">${t}</button>`).join("")}</div><div class="audio-row"><button class="btn btn-ghost btn-sm" onclick="speakFrench('${s.fr.join(" ").replace(/'/g, "\\'")}', 'phrases', false)">🔊 Hear It</button><button class="btn btn-primary btn-sm" onclick="checkSentence()">Check</button></div><div id="fb"></div></div>`;
+        card.innerHTML = `<div style="text-align:center;"><div class="muted">Build this sentence in French:</div><h2 style="margin:6px 0 12px;">"${escapeHtml(s.en)}"</h2><div class="tile-bank" id="answer-bank"></div><div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${tiles.map(t => `<button class="tile" onclick="pickTile(this)">${escapeHtml(t)}</button>`).join("")}</div><div class="audio-row"><button class="btn btn-ghost btn-sm" onclick="speakFrench('${s.fr.join(" ").replace(/'/g, "\\'")}', 'phrases', false)">🔊 Hear It</button><button class="btn btn-primary btn-sm" onclick="checkSentence()">Check</button></div><div id="fb"></div></div>`;
         return;
       }
 
@@ -665,7 +649,7 @@
         card.innerHTML = `
           <div style="text-align:center;">
             <div class="muted">Spell the French word for:</div>
-            <h2 style="margin:8px 0;">${w.en}</h2>
+            <h2 style="margin:8px 0;">${escapeHtml(w.en)}</h2>
             <div class="audio-row">
               <button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button>
               <button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button>
@@ -673,7 +657,7 @@
             </div>
             <div id="hint-box" class="muted" style="min-height:20px;font-size:1.2rem;"></div>
             <div class="tile-bank" id="answer-bank"></div>
-            <div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${chars.map(ch => `<button class="tile" onclick="pickTile(this)">${ch}</button>`).join("")}</div>
+            <div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${chars.map(ch => `<button class="tile" onclick="pickTile(this)">${escapeHtml(ch)}</button>`).join("")}</div>
             <button class="btn btn-green btn-sm" onclick="checkSpell('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')">Check Spelling</button>
             <div id="fb"></div>
           </div>`;
@@ -686,13 +670,13 @@
       card.innerHTML = `
         <div style="text-align:center;">
           <div class="muted">${isListen ? "Listen and pick the English meaning:" : "Pick the French word for:"}</div>
-          ${isListen ? "" : `<h2 style="margin:10px 0;">${w.en}</h2>`}
+          ${isListen ? "" : `<h2 style="margin:10px 0;">${escapeHtml(w.en)}</h2>`}
           <div class="audio-row">
             <button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button>
             <button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button>
           </div>
           <div class="options-grid">
-            ${opts.map(o => `<button class="opt-btn" onclick="checkOption(this, ${o.fr === w.fr}, '${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', '${wrongAnswerText.replace(/'/g, "\\'")}')"><span>${isListen ? o.en : o.fr}</span></button>`).join("")}
+            ${opts.map(o => `<button class="opt-btn" onclick="checkOption(this, ${o.fr === w.fr}, '${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', '${wrongAnswerText.replace(/'/g, "\\'")}')"><span>${escapeHtml(isListen ? o.en : o.fr)}</span></button>`).join("")}
           </div>
           <div id="fb"></div>
         </div>
@@ -704,7 +688,7 @@
     function checkOption(btn, ok, fr, topicId, wrongDisplay) { document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true); btn.classList.add(ok ? "correct" : "wrong"); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, fr, ok); showFeedback(ok, wrongDisplay); }
     function checkSpell(targetFr, topicId) { const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join("").toLowerCase(); const ok = built === targetFr.replace(/\s+/g, "").toLowerCase(); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, targetFr, ok); showFeedback(ok, targetFr); }
     function checkSentence() { const s = session.questions[session.idx].sentence; const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join(" "); const ok = built === s.fr.join(" "); if (ok) { session.score++; sfxGood(); } else sfxBad(); showFeedback(ok, s.fr.join(" ")); }
-    function showFeedback(ok, answer) { document.getElementById("fb").innerHTML = `<div class="feedback-bar ${ok ? "ok" : "no"}"><span>${ok ? "✅ Bravo!" : "❌ Answer: " + answer}</span><button class="btn ${ok ? "btn-green" : "btn-amber"} btn-sm" onclick="nextQuestion()">Next →</button></div>`; }
+    function showFeedback(ok, answer) { document.getElementById("fb").innerHTML = `<div class="feedback-bar ${ok ? "ok" : "no"}"><span>${ok ? "✅ Bravo!" : "❌ Answer: " + escapeHtml(answer)}</span><button class="btn ${ok ? "btn-green" : "btn-amber"} btn-sm" onclick="nextQuestion()">Next →</button></div>`; }
     function nextQuestion() { session.idx++; if (session.idx >= session.questions.length) finishSession(); else renderQuestion(); }
 
     function finishSession() {
@@ -726,8 +710,75 @@
     function closeParentModal() { document.getElementById("parent-modal").classList.remove("open"); }
     function checkParentGate() { if (parseInt(document.getElementById("gate-ans").value, 10) === gateExpected) { document.getElementById("parent-gate").classList.add("hidden"); document.getElementById("parent-controls").classList.remove("hidden"); renderCustomWords(); } else document.getElementById("gate-err").textContent = "Try again!"; }
     function addProfile() { const name = document.getElementById("new-profile-name").value.trim(); if (!name) return; if (!state.profiles[name]) state.profiles[name] = defaultProfile(name); state.active = name; document.getElementById("new-profile-name").value = ""; saveState(); renderMap(); }
-    function addCustomWord() { const fr = document.getElementById("cw-fr").value.trim(), en = document.getElementById("cw-en").value.trim(), emoji = document.getElementById("cw-emoji").value.trim() || "🌟"; if (!fr || !en) return; state.customWords = state.customWords || []; state.customWords.push({ fr, en, emoji }); document.getElementById("cw-fr").value = ""; document.getElementById("cw-en").value = ""; document.getElementById("cw-emoji").value = ""; saveState(); renderCustomWords(); renderMap(); }
-    function renderCustomWords() { const list = state.customWords || []; document.getElementById("cw-list").textContent = list.length ? `Saved: ${list.map(w => `${w.emoji} ${w.fr}`).join(", ")}` : "No custom words yet."; }
+
+    function addCustomWord() {
+      const fr = document.getElementById("cw-fr").value.trim(), en = document.getElementById("cw-en").value.trim(), emoji = document.getElementById("cw-emoji").value.trim() || "🌟";
+      if (!fr || !en) return;
+      state.customWords = state.customWords || [];
+      if (editingCustomIndex !== null && state.customWords[editingCustomIndex]) {
+        state.customWords[editingCustomIndex] = { fr, en, emoji };
+      } else {
+        state.customWords.push({ fr, en, emoji });
+      }
+      cancelEditCustomWord();
+      saveState();
+      renderCustomWords();
+      renderMap();
+    }
+
+    function startEditCustomWord(index) {
+      const item = (state.customWords || [])[index];
+      if (!item) return;
+      editingCustomIndex = index;
+      document.getElementById("cw-fr").value = item.fr;
+      document.getElementById("cw-en").value = item.en;
+      document.getElementById("cw-emoji").value = item.emoji || "🌟";
+      renderCustomWords();
+    }
+
+    function cancelEditCustomWord() {
+      editingCustomIndex = null;
+      document.getElementById("cw-fr").value = "";
+      document.getElementById("cw-en").value = "";
+      document.getElementById("cw-emoji").value = "";
+      renderCustomWords();
+    }
+
+    function removeCustomWord(index) {
+      const list = state.customWords || [];
+      if (!list[index]) return;
+      if (!confirm(`Remove "${list[index].fr}"?`)) return;
+      list.splice(index, 1);
+      if (editingCustomIndex === index) {
+        editingCustomIndex = null;
+        document.getElementById("cw-fr").value = "";
+        document.getElementById("cw-en").value = "";
+        document.getElementById("cw-emoji").value = "";
+      } else if (editingCustomIndex !== null && editingCustomIndex > index) {
+        editingCustomIndex -= 1;
+      }
+      saveState();
+      renderCustomWords();
+      renderMap();
+    }
+
+    function renderCustomWords() {
+      const el = document.getElementById("cw-list");
+      const list = state.customWords || [];
+      const saveBtn = document.querySelector('#parent-controls button[onclick="addCustomWord()"]');
+      if (saveBtn) saveBtn.textContent = editingCustomIndex !== null ? "Update Word" : "Save Word";
+      if (!list.length) { el.innerHTML = "No custom words yet."; return; }
+      el.innerHTML = list.map((w, i) => `
+        <div class="row" style="justify-content:space-between;padding:6px 8px;border:1px solid #E2E8F0;border-radius:10px;margin-top:6px;background:#F8FAFC;">
+          <span><strong>${escapeHtml(w.emoji || "🌟")} ${escapeHtml(w.fr)}</strong> — ${escapeHtml(w.en)}</span>
+          <span class="row" style="gap:4px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="startEditCustomWord(${i})">Edit</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="removeCustomWord(${i})">Remove</button>
+          </span>
+        </div>
+      `).join("") + (editingCustomIndex !== null ? `<div style="margin-top:6px;"><button type="button" class="btn btn-ghost btn-sm" onclick="cancelEditCustomWord()">Cancel Edit</button></div>` : "");
+    }
+
     function exportProgress() { document.getElementById("json-box").value = JSON.stringify(state); }
     function importProgress() { try { const parsed = JSON.parse(document.getElementById("json-box").value); if (parsed && parsed.profiles) { state = parsed; saveState(); renderMap(); alert("Progress imported!"); } } catch (e) { alert("Invalid JSON."); } }
     function resetProgress() { if (!confirm(`Reset progress for ${state.active}?`)) return; state.profiles[state.active] = defaultProfile(state.active); saveState(); renderMap(); }
