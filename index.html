@@ -49,16 +49,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--primary-dark);
-      cursor: pointer;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.1rem; color: var(--primary-dark); cursor: pointer; }
     .stats { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; }
     .pill { background: #F1F5F9; padding: 5px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
     .pill.xp { background: #FEF3C7; color: #B45309; }
@@ -112,14 +103,67 @@
     .nav-btn.active { color: var(--primary); background: #E0F2FE; }
     .nav-btn span.ico { font-size: 1.25rem; }
 
-    .review-banner { background: #FFF; border: 2px solid #FDE68A; border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; box-shadow: var(--shadow); }
-    .quest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .review-banner { background: #FFF; border: 2px solid #FDE68A; border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; box-shadow: var(--shadow); }
 
-    .topic-card { background: var(--card); border-radius: var(--radius); padding: 14px 12px; text-align: center; border: 2px solid #E2E8F0; border-bottom: 5px solid #CBD5E1; cursor: pointer; }
-    .topic-card.completed { border-color: #86EFAC; border-bottom-color: #22C55E; }
-    .topic-emoji { font-size: 2.2rem; margin-bottom: 4px; }
-    .topic-title { font-weight: 800; font-size: 0.98rem; }
-    .topic-stars { font-size: 0.95rem; margin-top: 4px; color: var(--amber); }
+    /* Climbing Quest Map */
+    .map-shell {
+      background: linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 55%, #FEF9C3 100%);
+      border: 2px solid #CBD5E1;
+      border-radius: 24px;
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-band {
+      margin-bottom: 18px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+    }
+    .stage-band:last-child { margin-bottom: 0; }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .stage-badge {
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+    .stage-badge.unlocked { background: #DCFCE7; color: #166534; }
+    .stage-badge.locked { background: #F1F5F9; color: #64748B; }
+
+    .trail-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trail-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFF;
+      border: 2px solid #CBD5E1;
+      border-bottom: 5px solid #94A3B8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .trail-node.done { border-color: #86EFAC; border-bottom-color: #16A34A; background: #F0FDF4; }
+    .trail-node.locked { opacity: 0.58; cursor: not-allowed; background: #F8FAFC; }
+    .trail-node.offset-right { margin-left: 26px; }
+    .trail-node.offset-left { margin-right: 26px; }
 
     .btn { border: none; border-radius: 14px; padding: 12px 18px; font-weight: 800; font-size: 0.98rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: var(--primary); color: #FFF; border-bottom: 4px solid var(--primary-dark); }
@@ -134,7 +178,7 @@
     .audio-row { display: flex; gap: 8px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
     .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 
-    .opt-btn { background: #F8FAFC; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; border-radius: 14px; padding: 16px 12px; font-weight: 800; font-size: 1.05rem; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; gap: 4px; }
+    .opt-btn { background: #F8FAFC; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; border-radius: 14px; padding: 16px 12px; font-weight: 800; font-size: 1.05rem; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 68px; }
     .opt-btn.correct { background: #DCFCE7; border-color: #22C55E; border-bottom-color: #15803D; color: #166534; }
     .opt-btn.wrong { background: #FEE2E2; border-color: #EF4444; border-bottom-color: #B91C1C; color: #991B1B; }
 
@@ -193,12 +237,12 @@
     <section id="tab-map">
       <div class="review-banner">
         <div>
-          <div style="font-weight:800;">Sentence Lab</div>
-          <div class="muted">Build real French sentences tile by tile.</div>
+          <div style="font-weight:800;">Climb the French Tower</div>
+          <div class="muted">Finish a stage to unlock the next difficulty tier.</div>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="startSentenceMode()">🧩 Play</button>
+        <button class="btn btn-primary btn-sm" onclick="startSentenceMode()">🧩 Sentences</button>
       </div>
-      <div id="quest-grid" class="quest-grid"></div>
+      <div id="quest-map" class="map-shell"></div>
     </section>
 
     <section id="tab-shop" class="hidden">
@@ -223,7 +267,7 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-map" onclick="showTab('map')"><span class="ico">🗺️</span><span>Quest</span></button>
+    <button class="nav-btn active" id="nav-map" onclick="showTab('map')"><span class="ico">🏔️</span><span>Tower</span></button>
     <button class="nav-btn" id="nav-sentences" onclick="startSentenceMode()"><span class="ico">🧩</span><span>Sentences</span></button>
     <button class="nav-btn" id="nav-shop" onclick="showTab('shop')"><span class="ico">🎁</span><span>Shop</span></button>
   </nav>
@@ -255,7 +299,6 @@
         <hr style="margin:14px 0;border:none;border-top:2px solid #F1F5F9;" />
 
         <h4 style="margin:8px 0 4px;">🎧 Local MP3 Override (Device Only)</h4>
-        <p class="muted" style="margin:4px 0 8px;">GitHub Pages can't accept permanent uploads from a browser, but you can pick local MP3s here to test immediately in this session.</p>
         <input type="file" id="local-audio-input" accept="audio/mpeg,audio/mp3" multiple webkitdirectory onchange="loadLocalAudio(this.files)" />
         <div id="local-audio-status" class="muted" style="margin-top:4px;"></div>
 
@@ -267,7 +310,7 @@
           <input type="text" id="cw-en" placeholder="English (e.g. dragon)" style="flex:1;" />
         </div>
         <div class="row" style="margin-top:6px;">
-          <input type="text" id="cw-emoji" placeholder="Emoji (e.g. 🐉)" style="max-width:120px;" />
+          <input type="text" id="cw-emoji" placeholder="Hint emoji (e.g. 🐉)" style="max-width:140px;" />
           <button class="btn btn-primary btn-sm" onclick="addCustomWord()">Save Word</button>
         </div>
         <div id="cw-list" class="muted" style="margin-top:6px;"></div>
@@ -287,101 +330,78 @@
 
   <script>
     const TOPICS = [
-      {
-        id: "greetings", title: "Greetings", emoji: "👋",
-        words: [
-          { fr: "bonjour", en: "hello", emoji: "👋" }, { fr: "au revoir", en: "goodbye", emoji: "🙋" },
-          { fr: "merci", en: "thank you", emoji: "🙏" }, { fr: "s'il vous plaît", en: "please", emoji: "😊" },
-          { fr: "oui", en: "yes", emoji: "👍" }, { fr: "non", en: "no", emoji: "👎" },
-          { fr: "salut", en: "hi", emoji: "✌️" }, { fr: "bonne nuit", en: "good night", emoji: "🌙" },
-          { fr: "bon matin", en: "good morning", emoji: "🌅" }, { fr: "excusez-moi", en: "excuse me", emoji: "🙇" }
-        ]
-      },
-      {
-        id: "numbers", title: "Numbers", emoji: "🔢",
-        words: [
-          { fr: "un", en: "1", emoji: "1️⃣" }, { fr: "deux", en: "2", emoji: "2️⃣" },
-          { fr: "trois", en: "3", emoji: "3️⃣" }, { fr: "quatre", en: "4", emoji: "4️⃣" },
-          { fr: "cinq", en: "5", emoji: "5️⃣" }, { fr: "six", en: "6", emoji: "6️⃣" },
-          { fr: "sept", en: "7", emoji: "7️⃣" }, { fr: "huit", en: "8", emoji: "8️⃣" },
-          { fr: "neuf", en: "9", emoji: "9️⃣" }, { fr: "dix", en: "10", emoji: "🔟" }
-        ]
-      },
-      {
-        id: "colours", title: "Colours", emoji: "🎨",
-        words: [
-          { fr: "rouge", en: "red", emoji: "🔴" }, { fr: "bleu", en: "blue", emoji: "🔵" },
-          { fr: "vert", en: "green", emoji: "🟢" }, { fr: "jaune", en: "yellow", emoji: "🟡" },
-          { fr: "orange", en: "orange", emoji: "🟠" }, { fr: "violet", en: "purple", emoji: "🟣" },
-          { fr: "noir", en: "black", emoji: "⚫" }, { fr: "blanc", en: "white", emoji: "⚪" },
-          { fr: "rose", en: "pink", emoji: "🩷" }, { fr: "marron", en: "brown", emoji: "🤎" }
-        ]
-      },
-      {
-        id: "animals", title: "Animals", emoji: "🐾",
-        words: [
-          { fr: "le chat", en: "cat", emoji: "🐱" }, { fr: "le chien", en: "dog", emoji: "🐶" },
-          { fr: "le lion", en: "lion", emoji: "🦁" }, { fr: "le lapin", en: "rabbit", emoji: "🐰" },
-          { fr: "l'oiseau", en: "bird", emoji: "🐦" }, { fr: "le poisson", en: "fish", emoji: "🐟" },
-          { fr: "le cheval", en: "horse", emoji: "🐴" }, { fr: "la tortue", en: "turtle", emoji: "🐢" },
-          { fr: "l'ours", en: "bear", emoji: "🐻" }, { fr: "la vache", en: "cow", emoji: "🐄" }
-        ]
-      },
-      {
-        id: "food", title: "Food", emoji: "🍕",
-        words: [
-          { fr: "la pomme", en: "apple", emoji: "🍎" }, { fr: "le pain", en: "bread", emoji: "🍞" },
-          { fr: "le fromage", en: "cheese", emoji: "🧀" }, { fr: "le lait", en: "milk", emoji: "🥛" },
-          { fr: "le gâteau", en: "cake", emoji: "🍰" }, { fr: "la banane", en: "banana", emoji: "🍌" },
-          { fr: "l'eau", en: "water", emoji: "💧" }, { fr: "la pizza", en: "pizza", emoji: "🍕" },
-          { fr: "le chocolat", en: "chocolate", emoji: "🍫" }, { fr: "l'œuf", en: "egg", emoji: "🥚" }
-        ]
-      },
-      {
-        id: "weather", title: "Weather", emoji: "☀️",
-        words: [
-          { fr: "le soleil", en: "sun", emoji: "☀️" }, { fr: "la pluie", en: "rain", emoji: "🌧️" },
-          { fr: "la neige", en: "snow", emoji: "❄️" }, { fr: "le nuage", en: "cloud", emoji: "☁️" },
-          { fr: "le vent", en: "wind", emoji: "💨" }, { fr: "l'arc-en-ciel", en: "rainbow", emoji: "🌈" },
-          { fr: "l'orage", en: "storm", emoji: "⛈️" }, { fr: "il fait chaud", en: "it's hot", emoji: "🥵" }
-        ]
-      },
-      {
-        id: "body", title: "Body", emoji: "🧠",
-        words: [
-          { fr: "la tête", en: "head", emoji: "🗣️" }, { fr: "la main", en: "hand", emoji: "✋" },
-          { fr: "le pied", en: "foot", emoji: "🦶" }, { fr: "les yeux", en: "eyes", emoji: "👀" },
-          { fr: "le nez", en: "nose", emoji: "👃" }, { fr: "la bouche", en: "mouth", emoji: "👄" },
-          { fr: "les oreilles", en: "ears", emoji: "👂" }, { fr: "le bras", en: "arm", emoji: "💪" }
-        ]
-      },
-      {
-        id: "clothes", title: "Clothes", emoji: "👕",
-        words: [
-          { fr: "le pantalon", en: "trousers", emoji: "👖" }, { fr: "le t-shirt", en: "t-shirt", emoji: "👕" },
-          { fr: "le chapeau", en: "hat", emoji: "🧢" }, { fr: "les chaussures", en: "shoes", emoji: "👟" },
-          { fr: "le manteau", en: "coat", emoji: "🧥" }, { fr: "les chaussettes", en: "socks", emoji: "🧦" },
-          { fr: "la robe", en: "dress", emoji: "👗" }, { fr: "les gants", en: "gloves", emoji: "🧤" }
-        ]
-      },
-      {
-        id: "vehicles", title: "Vehicles", emoji: "🚗",
-        words: [
-          { fr: "la voiture", en: "car", emoji: "🚗" }, { fr: "le train", en: "train", emoji: "🚆" },
-          { fr: "le vélo", en: "bicycle", emoji: "🚲" }, { fr: "l'avion", en: "plane", emoji: "✈️" },
-          { fr: "le bus", en: "bus", emoji: "🚌" }, { fr: "le bateau", en: "boat", emoji: "⛵" },
-          { fr: "la moto", en: "motorbike", emoji: "🏍️" }, { fr: "le camion", en: "lorry", emoji: "🚚" }
-        ]
-      },
-      {
-        id: "phrases", title: "Phrases", emoji: "💬",
-        words: [
-          { fr: "j'aime ça", en: "I like that", emoji: "😍" }, { fr: "comment ça va", en: "how are you", emoji: "🤝" },
-          { fr: "j'ai faim", en: "I am hungry", emoji: "😋" }, { fr: "allons-y", en: "let's go", emoji: "🚀" },
-          { fr: "bravo", en: "well done", emoji: "🎉" }, { fr: "à bientôt", en: "see you soon", emoji: "👋" },
-          { fr: "j'ai soif", en: "I am thirsty", emoji: "🥤" }, { fr: "je ne sais pas", en: "I don't know", emoji: "🤷" }
-        ]
-      }
+      { id: "greetings", title: "Greetings", words: [
+        { fr: "bonjour", en: "hello", emoji: "👋" }, { fr: "au revoir", en: "goodbye", emoji: "🙋" },
+        { fr: "merci", en: "thank you", emoji: "🙏" }, { fr: "s'il vous plaît", en: "please", emoji: "😊" },
+        { fr: "oui", en: "yes", emoji: "👍" }, { fr: "non", en: "no", emoji: "👎" },
+        { fr: "salut", en: "hi", emoji: "✌️" }, { fr: "bonne nuit", en: "good night", emoji: "🌙" },
+        { fr: "bon matin", en: "good morning", emoji: "🌅" }, { fr: "excusez-moi", en: "excuse me", emoji: "🙇" }
+      ]},
+      { id: "numbers", title: "Numbers", words: [
+        { fr: "un", en: "1", emoji: "1️⃣" }, { fr: "deux", en: "2", emoji: "2️⃣" },
+        { fr: "trois", en: "3", emoji: "3️⃣" }, { fr: "quatre", en: "4", emoji: "4️⃣" },
+        { fr: "cinq", en: "5", emoji: "5️⃣" }, { fr: "six", en: "6", emoji: "6️⃣" },
+        { fr: "sept", en: "7", emoji: "7️⃣" }, { fr: "huit", en: "8", emoji: "8️⃣" },
+        { fr: "neuf", en: "9", emoji: "9️⃣" }, { fr: "dix", en: "10", emoji: "🔟" }
+      ]},
+      { id: "colours", title: "Colours", words: [
+        { fr: "rouge", en: "red", emoji: "🔴" }, { fr: "bleu", en: "blue", emoji: "🔵" },
+        { fr: "vert", en: "green", emoji: "🟢" }, { fr: "jaune", en: "yellow", emoji: "🟡" },
+        { fr: "orange", en: "orange", emoji: "🟠" }, { fr: "violet", en: "purple", emoji: "🟣" },
+        { fr: "noir", en: "black", emoji: "⚫" }, { fr: "blanc", en: "white", emoji: "⚪" },
+        { fr: "rose", en: "pink", emoji: "🩷" }, { fr: "marron", en: "brown", emoji: "🤎" }
+      ]},
+      { id: "animals", title: "Animals", words: [
+        { fr: "le chat", en: "cat", emoji: "🐱" }, { fr: "le chien", en: "dog", emoji: "🐶" },
+        { fr: "le lion", en: "lion", emoji: "🦁" }, { fr: "le lapin", en: "rabbit", emoji: "🐰" },
+        { fr: "l'oiseau", en: "bird", emoji: "🐦" }, { fr: "le poisson", en: "fish", emoji: "🐟" },
+        { fr: "le cheval", en: "horse", emoji: "🐴" }, { fr: "la tortue", en: "turtle", emoji: "🐢" },
+        { fr: "l'ours", en: "bear", emoji: "🐻" }, { fr: "la vache", en: "cow", emoji: "🐄" }
+      ]},
+      { id: "food", title: "Food", words: [
+        { fr: "la pomme", en: "apple", emoji: "🍎" }, { fr: "le pain", en: "bread", emoji: "🍞" },
+        { fr: "le fromage", en: "cheese", emoji: "🧀" }, { fr: "le lait", en: "milk", emoji: "🥛" },
+        { fr: "le gâteau", en: "cake", emoji: "🍰" }, { fr: "la banane", en: "banana", emoji: "🍌" },
+        { fr: "l'eau", en: "water", emoji: "💧" }, { fr: "la pizza", en: "pizza", emoji: "🍕" },
+        { fr: "le chocolat", en: "chocolate", emoji: "🍫" }, { fr: "l'œuf", en: "egg", emoji: "🥚" }
+      ]},
+      { id: "weather", title: "Weather", words: [
+        { fr: "le soleil", en: "sun", emoji: "☀️" }, { fr: "la pluie", en: "rain", emoji: "🌧️" },
+        { fr: "la neige", en: "snow", emoji: "❄️" }, { fr: "le nuage", en: "cloud", emoji: "☁️" },
+        { fr: "le vent", en: "wind", emoji: "💨" }, { fr: "l'arc-en-ciel", en: "rainbow", emoji: "🌈" },
+        { fr: "l'orage", en: "storm", emoji: "⛈️" }, { fr: "il fait chaud", en: "it's hot", emoji: "🥵" }
+      ]},
+      { id: "body", title: "Body", words: [
+        { fr: "la tête", en: "head", emoji: "🗣️" }, { fr: "la main", en: "hand", emoji: "✋" },
+        { fr: "le pied", en: "foot", emoji: "🦶" }, { fr: "les yeux", en: "eyes", emoji: "👀" },
+        { fr: "le nez", en: "nose", emoji: "👃" }, { fr: "la bouche", en: "mouth", emoji: "👄" },
+        { fr: "les oreilles", en: "ears", emoji: "👂" }, { fr: "le bras", en: "arm", emoji: "💪" }
+      ]},
+      { id: "clothes", title: "Clothes", words: [
+        { fr: "le pantalon", en: "trousers", emoji: "👖" }, { fr: "le t-shirt", en: "t-shirt", emoji: "👕" },
+        { fr: "le chapeau", en: "hat", emoji: "🧢" }, { fr: "les chaussures", en: "shoes", emoji: "👟" },
+        { fr: "le manteau", en: "coat", emoji: "🧥" }, { fr: "les chaussettes", en: "socks", emoji: "🧦" },
+        { fr: "la robe", en: "dress", emoji: "👗" }, { fr: "les gants", en: "gloves", emoji: "🧤" }
+      ]},
+      { id: "vehicles", title: "Vehicles", words: [
+        { fr: "la voiture", en: "car", emoji: "🚗" }, { fr: "le train", en: "train", emoji: "🚆" },
+        { fr: "le vélo", en: "bicycle", emoji: "🚲" }, { fr: "l'avion", en: "plane", emoji: "✈️" },
+        { fr: "le bus", en: "bus", emoji: "🚌" }, { fr: "le bateau", en: "boat", emoji: "⛵" },
+        { fr: "la moto", en: "motorbike", emoji: "🏍️" }, { fr: "le camion", en: "lorry", emoji: "🚚" }
+      ]},
+      { id: "phrases", title: "Phrases", words: [
+        { fr: "j'aime ça", en: "I like that", emoji: "😍" }, { fr: "comment ça va", en: "how are you", emoji: "🤝" },
+        { fr: "j'ai faim", en: "I am hungry", emoji: "😋" }, { fr: "allons-y", en: "let's go", emoji: "🚀" },
+        { fr: "bravo", en: "well done", emoji: "🎉" }, { fr: "à bientôt", en: "see you soon", emoji: "👋" },
+        { fr: "j'ai soif", en: "I am thirsty", emoji: "🥤" }, { fr: "je ne sais pas", en: "I don't know", emoji: "🤷" }
+      ]}
+    ];
+
+    const STAGES = [
+      { id: 1, name: "Stage 1 · Warm-Up", desc: "Listen & match (audio-first)", topics: ["greetings", "numbers"], types: ["listen", "en_to_fr"] },
+      { id: 2, name: "Stage 2 · Explorer", desc: "Everyday categories + slow audio", topics: ["colours", "animals"], types: ["listen", "en_to_fr"] },
+      { id: 3, name: "Stage 3 · Challenger", desc: "Spelling tiles + tighter checks", topics: ["food", "weather", "body"], types: ["build", "listen", "en_to_fr"] },
+      { id: 4, name: "Stage 4 · French Master", desc: "Clothes, vehicles & phrases", topics: ["clothes", "vehicles", "phrases"], types: ["build", "listen", "en_to_fr"] }
     ];
 
     const SENTENCES = [
@@ -392,14 +412,7 @@
       { en: "Good night, thank you", fr: ["Bonne", "nuit,", "merci"], extra: ["bonjour", "chat", "oui"] },
       { en: "I am hungry", fr: ["J'ai", "très", "faim"], extra: ["soif", "bleu", "non"] },
       { en: "The blue car", fr: ["La", "voiture", "bleue"], extra: ["rouge", "train", "chien"] },
-      { en: "Two apples and milk", fr: ["Deux", "pommes", "et", "du", "lait"], extra: ["trois", "pain", "chat"] },
-      { en: "Let's go!", fr: ["Allons-y", "ensemble"], extra: ["bonjour", "non", "vert"] },
-      { en: "The cat has five fish", fr: ["Le", "chat", "a", "cinq", "poissons"], extra: ["deux", "oiseaux", "bleu"] },
-      { en: "I want a green hat", fr: ["Je", "veux", "un", "chapeau", "vert"], extra: ["rouge", "bus", "lait"] },
-      { en: "It is raining today", fr: ["Il", "pleut", "aujourd'hui"], extra: ["soleil", "neige", "merci"] },
-      { en: "Where is the train?", fr: ["Où", "est", "le", "train", "?"], extra: ["voiture", "chat", "oui"] },
-      { en: "Well done, bravo!", fr: ["Bien", "joué,", "bravo", "!"], extra: ["non", "rouge", "faim"] },
-      { en: "See you soon!", fr: ["À", "bientôt", "!"], extra: ["bonjour", "pain", "cinq"] }
+      { en: "Two apples and milk", fr: ["Deux", "pommes", "et", "du", "lait"], extra: ["trois", "pain", "chat"] }
     ];
 
     const SHOP_ITEMS = [
@@ -415,9 +428,9 @@
 
     const STICKERS = [
       { id: "st_first", icon: "🥐", name: "First Lesson", rule: "Finish 1 round" },
-      { id: "st_streak", icon: "🗼", name: "Eiffel Tower", rule: "3-day streak" },
+      { id: "st_stage2", icon: "⛰️", name: "Climber", rule: "Clear Stage 1" },
       { id: "st_xp100", icon: "🚄", name: "TGV Train", rule: "Reach 100 XP" },
-      { id: "st_master", icon: "🏆", name: "Champion", rule: "Complete 3 topics" }
+      { id: "st_master", icon: "🏆", name: "Summit", rule: "Clear Stage 4" }
     ];
 
     const STORE_KEY = "french_quest_v3";
@@ -459,8 +472,7 @@
       localAudioMap.clear();
       for (const f of fileList) {
         if (!f.name.toLowerCase().endsWith(".mp3")) continue;
-        const base = f.name.replace(/\.mp3$/i, "").toLowerCase();
-        localAudioMap.set(base, URL.createObjectURL(f));
+        localAudioMap.set(f.name.replace(/\.mp3$/i, "").toLowerCase(), URL.createObjectURL(f));
       }
       document.getElementById("local-audio-status").textContent = `Loaded ${localAudioMap.size} local MP3(s) for this session.`;
     }
@@ -468,8 +480,7 @@
     function speakFrench(text, topicId = "phrases", slow = false) {
       sfxPop();
       const slug = slugify(text);
-      const localUrl = localAudioMap.get(slug);
-      const url = localUrl || `./audio/${topicId}/${slug}.mp3`;
+      const url = localAudioMap.get(slug) || `./audio/${topicId}/${slug}.mp3`;
       const audio = new Audio(url);
       audio.playbackRate = slow ? 0.65 : 1.0;
       audio.play().catch(() => {
@@ -515,15 +526,48 @@
 
     function allTopics() {
       const list = [...TOPICS];
-      if (state.customWords && state.customWords.length) list.push({ id: "custom", title: "My Words", emoji: "🌟", words: state.customWords });
+      if (state.customWords && state.customWords.length) list.push({ id: "custom", title: "My Words", words: state.customWords });
       return list;
+    }
+
+    function isStageUnlocked(stageId, p) {
+      if (stageId === 1) return true;
+      const prev = STAGES.find(s => s.id === stageId - 1);
+      return prev.topics.some(tid => (p.stars[tid] || 0) > 0);
     }
 
     function renderMap() {
       const p = curProfile();
-      document.getElementById("quest-grid").innerHTML = allTopics().map(t => {
-        const stars = p.stars[t.id] || 0;
-        return `<div class="topic-card ${stars > 0 ? "completed" : ""}" onclick="startTopic('${t.id}')"><div class="topic-emoji">${t.emoji}</div><div class="topic-title">${t.title}</div><div class="topic-stars">${"★".repeat(stars) + "☆".repeat(3 - stars)}</div></div>`;
+      const mapEl = document.getElementById("quest-map");
+      // Climb from bottom (Stage 1) to top (Stage 4)
+      const ordered = [...STAGES].reverse();
+      mapEl.innerHTML = ordered.map(stage => {
+        const unlocked = isStageUnlocked(stage.id, p);
+        const nodesHtml = stage.topics.map((tid, i) => {
+          const t = allTopics().find(x => x.id === tid);
+          if (!t) return "";
+          const stars = p.stars[tid] || 0;
+          const offset = i % 2 === 0 ? "offset-left" : "offset-right";
+          return `
+            <div class="trail-node ${offset} ${stars > 0 ? "done" : ""} ${unlocked ? "" : "locked"}"
+                 onclick="${unlocked ? `startTopic('${tid}', ${stage.id})` : ""}">
+              <div>
+                <div style="font-weight:800;">${unlocked ? "" : "🔒 "}${t.title}</div>
+                <div class="muted" style="font-size:0.78rem;">${stage.desc}</div>
+              </div>
+              <div style="color:var(--amber);font-weight:800;">${"★".repeat(stars) + "☆".repeat(3 - stars)}</div>
+            </div>
+          `;
+        }).join("");
+        return `
+          <div class="stage-band">
+            <div class="stage-header">
+              <div style="font-weight:800;">${stage.name}</div>
+              <span class="stage-badge ${unlocked ? "unlocked" : "locked"}">${unlocked ? "Unlocked" : "Locked"}</span>
+            </div>
+            <div class="trail-nodes">${nodesHtml}</div>
+          </div>
+        `;
       }).join("");
     }
 
@@ -535,7 +579,7 @@
       }).join("");
       document.getElementById("sticker-grid").innerHTML = STICKERS.map(st => {
         const has = p.stickers.includes(st.id);
-        return `<div class="shop-item ${has ? "owned" : ""}" style="${has ? "" : "opacity:0.45;filter:grayscale(1);"}" ><div class="big">${st.icon}</div><div style="font-weight:800;font-size:0.85rem;">${st.name}</div><div class="muted" style="font-size:0.72rem;">${has ? "Unlocked!" : st.rule}</div></div>`;
+        return `<div class="shop-item ${has ? "owned" : ""}" style="${has ? "" : "opacity:0.45;filter:grayscale(1);"}"><div class="big">${st.icon}</div><div style="font-weight:800;font-size:0.85rem;">${st.name}</div><div class="muted" style="font-size:0.72rem;">${has ? "Unlocked!" : st.rule}</div></div>`;
       }).join("");
     }
 
@@ -563,11 +607,19 @@
       return chosen;
     }
 
-    function startTopic(topicId) {
+    function startTopic(topicId, stageId = 1) {
       const t = allTopics().find(x => x.id === topicId);
+      const stage = STAGES.find(s => s.id === stageId) || STAGES[0];
       if (!t || !t.words.length) return;
       const pool = shuffle(t.words).slice(0, Math.min(6, t.words.length));
-      session = { mode: "topic", topicId: t.id, title: t.title, questions: pool.map((w, i) => ({ word: w, topicId: t.id, type: i % 3 === 0 ? "listen" : (i % 3 === 1 ? "match" : "build") })), idx: 0, score: 0 };
+      session = {
+        mode: "topic",
+        topicId: t.id,
+        stageId,
+        questions: pool.map((w, i) => ({ word: w, topicId: t.id, type: stage.types[i % stage.types.length] })),
+        idx: 0,
+        score: 0
+      };
       showTab("game"); renderQuestion();
     }
 
@@ -576,12 +628,12 @@
       allTopics().forEach(t => t.words.forEach(w => flat.push({ w, topicId: t.id, key: t.id + "|" + w.fr })));
       let due = flat.filter(x => p.srs[x.key] && p.srs[x.key].due <= now);
       due = shuffle(due.length >= 5 ? due : flat).slice(0, 6);
-      session = { mode: "review", topicId: "review", title: "Daily Review", questions: due.map(x => ({ word: x.w, topicId: x.topicId, type: Math.random() < 0.5 ? "listen" : "match" })), idx: 0, score: 0 };
+      session = { mode: "review", topicId: "review", questions: due.map(x => ({ word: x.w, topicId: x.topicId, type: Math.random() < 0.5 ? "listen" : "en_to_fr" })), idx: 0, score: 0 };
       showTab("game"); renderQuestion();
     }
 
     function startSentenceMode() {
-      session = { mode: "sentence", topicId: "phrases", title: "Sentence Builder", questions: shuffle(SENTENCES).slice(0, 5).map(s => ({ sentence: s, type: "sentence" })), idx: 0, score: 0 };
+      session = { mode: "sentence", topicId: "phrases", questions: shuffle(SENTENCES).slice(0, 5).map(s => ({ sentence: s, type: "sentence" })), idx: 0, score: 0 };
       showTab("game"); renderQuestion();
     }
 
@@ -610,24 +662,37 @@
 
       if (q.type === "build") {
         const chars = shuffle(w.fr.replace(/\s+/g, "").split(""));
-        card.innerHTML = `<div style="text-align:center;"><div class="muted">Spell the French word for:</div><div style="font-size:3rem;margin:6px 0;">${w.emoji}</div><h2 style="margin:0 0 8px;">${w.en}</h2><div class="audio-row"><button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button><button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button></div><div class="tile-bank" id="answer-bank"></div><div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${chars.map(ch => `<button class="tile" onclick="pickTile(this)">${ch}</button>`).join("")}</div><button class="btn btn-green btn-sm" onclick="checkSpell('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')">Check Spelling</button><div id="fb"></div></div>`;
+        card.innerHTML = `
+          <div style="text-align:center;">
+            <div class="muted">Spell the French word for:</div>
+            <h2 style="margin:8px 0;">${w.en}</h2>
+            <div class="audio-row">
+              <button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button>
+              <button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button>
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('hint-box').textContent='Hint: ${w.emoji}'">💡 Hint</button>
+            </div>
+            <div id="hint-box" class="muted" style="min-height:20px;font-size:1.2rem;"></div>
+            <div class="tile-bank" id="answer-bank"></div>
+            <div class="tile-bank" id="source-bank" style="border-style:solid;background:#FFF;">${chars.map(ch => `<button class="tile" onclick="pickTile(this)">${ch}</button>`).join("")}</div>
+            <button class="btn btn-green btn-sm" onclick="checkSpell('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')">Check Spelling</button>
+            <div id="fb"></div>
+          </div>`;
         speakFrench(w.fr, q.topicId, false);
         return;
       }
 
       const isListen = q.type === "listen";
+      const wrongAnswerText = isListen ? `${w.en} (${w.fr})` : w.fr;
       card.innerHTML = `
         <div style="text-align:center;">
-          <div class="muted">${isListen ? "Listen and pick the matching meaning:" : "Pick the French word for:"}</div>
-          ${isListen ? "" : `<div style="font-size:3rem;margin:6px 0;">${w.emoji}</div><h2 style="margin:0;">${w.en}</h2>`}
+          <div class="muted">${isListen ? "Listen and pick the English meaning:" : "Pick the French word for:"}</div>
+          ${isListen ? "" : `<h2 style="margin:10px 0;">${w.en}</h2>`}
           <div class="audio-row">
             <button class="btn btn-primary btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', false)">🔊 Listen</button>
             <button class="btn btn-ghost btn-sm" onclick="speakFrench('${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', true)">🐢 Slow</button>
-            <button class="btn btn-ghost btn-sm" onclick="trySpeakPractice('${w.fr.replace(/'/g, "\\'")}')">🎤 Say it!</button>
           </div>
-          <div id="mic-msg" class="muted" style="min-height:18px;"></div>
           <div class="options-grid">
-            ${opts.map(o => `<button class="opt-btn" onclick="checkOption(this, ${o.fr === w.fr}, '${w.fr.replace(/'/g, "\\'")}', '${q.topicId}')"><span>${isListen ? o.en : o.fr}</span></button>`).join("")}
+            ${opts.map(o => `<button class="opt-btn" onclick="checkOption(this, ${o.fr === w.fr}, '${w.fr.replace(/'/g, "\\'")}', '${q.topicId}', '${wrongAnswerText.replace(/'/g, "\\'")}')"><span>${isListen ? o.en : o.fr}</span></button>`).join("")}
           </div>
           <div id="fb"></div>
         </div>
@@ -636,30 +701,24 @@
     }
 
     function pickTile(btn) { sfxPop(); document.getElementById(btn.parentElement.id === "source-bank" ? "answer-bank" : "source-bank").appendChild(btn); }
-    function checkOption(btn, ok, fr, topicId) { document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true); btn.classList.add(ok ? "correct" : "wrong"); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, fr, ok); showFeedback(ok, fr); }
+    function checkOption(btn, ok, fr, topicId, wrongDisplay) { document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true); btn.classList.add(ok ? "correct" : "wrong"); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, fr, ok); showFeedback(ok, wrongDisplay); }
     function checkSpell(targetFr, topicId) { const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join("").toLowerCase(); const ok = built === targetFr.replace(/\s+/g, "").toLowerCase(); if (ok) { session.score++; sfxGood(); } else sfxBad(); updateSRS(topicId, targetFr, ok); showFeedback(ok, targetFr); }
     function checkSentence() { const s = session.questions[session.idx].sentence; const built = Array.from(document.getElementById("answer-bank").children).map(b => b.textContent).join(" "); const ok = built === s.fr.join(" "); if (ok) { session.score++; sfxGood(); } else sfxBad(); showFeedback(ok, s.fr.join(" ")); }
-    function showFeedback(ok, answer) { document.getElementById("fb").innerHTML = `<div class="feedback-bar ${ok ? "ok" : "no"}"><span>${ok ? "✅ Bravo!" : "❌ Almost! Answer: " + answer}</span><button class="btn ${ok ? "btn-green" : "btn-amber"} btn-sm" onclick="nextQuestion()">Next →</button></div>`; }
+    function showFeedback(ok, answer) { document.getElementById("fb").innerHTML = `<div class="feedback-bar ${ok ? "ok" : "no"}"><span>${ok ? "✅ Bravo!" : "❌ Answer: " + answer}</span><button class="btn ${ok ? "btn-green" : "btn-amber"} btn-sm" onclick="nextQuestion()">Next →</button></div>`; }
     function nextQuestion() { session.idx++; if (session.idx >= session.questions.length) finishSession(); else renderQuestion(); }
 
     function finishSession() {
       const p = curProfile(), pct = session.score / session.questions.length, xpEarned = session.score * 10 + 10, coinsEarned = Math.max(5, session.score * 4);
       p.xp += xpEarned; p.coins += coinsEarned; p.roundsDone = (p.roundsDone || 0) + 1;
       const today = new Date().toISOString().slice(0, 10); if (p.lastPlay !== today) { p.streak += 1; p.lastPlay = today; }
-      if (session.mode === "topic") p.stars[session.topicId] = Math.max(p.stars[session.topicId] || 0, pct === 1 ? 3 : pct >= 0.65 ? 2 : 1);
+      if (session.mode === "topic") p.stars[session.topicId] = Math.max(p.stars[session.topicId] || 0, pct === 1 ? 3 : pct >= 0.6 ? 2 : 1);
       if (!p.stickers.includes("st_first") && p.roundsDone >= 1) p.stickers.push("st_first");
-      if (!p.stickers.includes("st_streak") && p.streak >= 3) p.stickers.push("st_streak");
+      if (!p.stickers.includes("st_stage2") && isStageUnlocked(2, p)) p.stickers.push("st_stage2");
       if (!p.stickers.includes("st_xp100") && p.xp >= 100) p.stickers.push("st_xp100");
-      if (!p.stickers.includes("st_master") && Object.keys(p.stars).length >= 3) p.stickers.push("st_master");
+      if (!p.stickers.includes("st_master") && STAGES[3].topics.some(tid => (p.stars[tid] || 0) > 0)) p.stickers.push("st_master");
       saveState(); sfxGood(); fireConfetti();
       document.getElementById("game-progress").style.width = "100%";
-      document.getElementById("game-card").innerHTML = `<div style="text-align:center;padding:18px 0;"><div style="font-size:3.5rem;">🎉</div><h2 style="margin:6px 0;">Magnifique!</h2><p class="muted">You got ${session.score} / ${session.questions.length} right!</p><div class="row" style="justify-content:center;margin:14px 0;"><span class="pill xp">⭐ +${xpEarned} XP</span><span class="pill coins">🪙 +${coinsEarned} Coins</span></div><button class="btn btn-primary" onclick="exitGame()">Back to Quest Map</button></div>`;
-    }
-
-    function trySpeakPractice(targetFr) {
-      const msg = document.getElementById("mic-msg"), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { msg.textContent = "Mic practice isn't supported here — great job trying out loud!"; return; }
-      try { const rec = new SR(); rec.lang = "fr-FR"; rec.interimResults = false; msg.textContent = "🎙️ Listening..."; rec.onresult = (e) => { msg.textContent = `Heard "${e.results[0][0].transcript}" — nice try! 🌟`; sfxGood(); }; rec.onerror = () => { msg.textContent = "Say it out loud and keep going 😊"; }; rec.start(); } catch (e) { msg.textContent = "Say it out loud! 🌟"; }
+      document.getElementById("game-card").innerHTML = `<div style="text-align:center;padding:18px 0;"><div style="font-size:3.5rem;">🎉</div><h2 style="margin:6px 0;">Magnifique!</h2><p class="muted">You got ${session.score} / ${session.questions.length} right!</p><div class="row" style="justify-content:center;margin:14px 0;"><span class="pill xp">⭐ +${xpEarned} XP</span><span class="pill coins">🪙 +${coinsEarned} Coins</span></div><button class="btn btn-primary" onclick="exitGame()">Back to Tower Map</button></div>`;
     }
 
     let gateExpected = 0;
